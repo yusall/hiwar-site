@@ -1,6 +1,6 @@
 ---
 name: Hiwār
-description: Coming soon page for an iPhone app that teaches Arabic through real conversations.
+description: Coming soon page for an iPhone app where Ustādh Adam teaches Arabic by talking with you. Version 4.
 colors:
   lapis: "#1B3DA8"
   lapis-deep: "#16337F"
@@ -14,20 +14,23 @@ colors:
   paper-rule: "#E7DFCF"
   ink: "#12141C"
   muted-ink: "#4B5064"
-  typing-dot: "#7A8199"
+  leaf: "#2F6B45"
+  leaf-tint: "#E2EFE0"
+  clay: "#B0683F"
+  line-strong: "#CDBFA6"
 typography:
   display:
     fontFamily: "Host Grotesk, Host Grotesk Fallback, system-ui, sans-serif"
-    fontSize: "clamp(2.75rem, 1.55rem + 5.2vw, 5.5rem)"
+    fontSize: "clamp(2.875rem, 1.5rem + 5.6vw, 6rem)"
     fontWeight: 700
-    lineHeight: 0.98
-    letterSpacing: "-0.035em"
+    lineHeight: 0.94
+    letterSpacing: "-0.04em"
   headline:
     fontFamily: "Host Grotesk, Host Grotesk Fallback, system-ui, sans-serif"
-    fontSize: "clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem)"
+    fontSize: "clamp(2.125rem, 1.4rem + 3.2vw, 3.75rem)"
     fontWeight: 700
-    lineHeight: 1.02
-    letterSpacing: "-0.03em"
+    lineHeight: 1
+    letterSpacing: "-0.037em"
   headline-small:
     fontFamily: "Host Grotesk, Host Grotesk Fallback, system-ui, sans-serif"
     fontSize: "clamp(1.75rem, 1.3rem + 2vw, 2.75rem)"
@@ -66,15 +69,21 @@ typography:
     fontSize: "1.875rem"
     fontWeight: 400
     lineHeight: 1.55
+  arabic-big:
+    fontFamily: "Scheherazade New, Geeza Pro, Noto Naskh Arabic, serif"
+    fontSize: "clamp(3.5rem, 2.4rem + 5vw, 6.5rem)"
+    fontWeight: 400
+    lineHeight: 1.5
   arabic-display:
     fontFamily: "Scheherazade New, Geeza Pro, Noto Naskh Arabic, serif"
-    fontSize: "clamp(5rem, 3rem + 9vw, 9rem)"
+    fontSize: "clamp(6rem, 3rem + 15vw, 14rem)"
     fontWeight: 400
     lineHeight: 1
 rounded:
   corner: "6px"
   gloss: "10px"
   bubble: "22px"
+  panel: "28px"
   stage: "32px"
   pill: "999px"
 spacing:
@@ -131,152 +140,97 @@ components:
     size: "44px"
 ---
 
-# Design System: Hiwār
+# Design System: Hiwār (site v4)
 
 ## Overview
 
-**Creative North Star: "Lapis and Paper"**
+**Creative North Star: "Lapis and Paper, and a voice"**
 
-Hiwār is drawn after the blue and cream of Iznik tiles and illuminated manuscripts, rendered as flat modern fields. A warm cream ground carries the reading, and solid lapis fields own whole regions of the page: the conversation stage and the closing band. Nothing in between is boxed. The page is a conversation first, so the chat bubble is the system's core shape and Arabic is set large, fully vowelled, and given room.
+The world is unchanged from v3: the blue and cream of Iznik tiles and illuminated manuscripts as flat modern fields. What v4 adds is life. The page is a set of short, working demos built in HTML, CSS and JS, never screenshots, and almost no words: one short heading per section, and the Arabic and English lines inside the demos. Ustādh Adam's real voice is the centrepiece, and a voice shape drawn from that real audio makes "a teacher who talks with you" obvious even with the sound off.
 
-Density is calm and low. One idea per section, generous vertical rhythm, a single column on phones and a two column split on desktop where words sit left and the lapis stage runs to the right edge. Depth comes from colour fields and hairline rules, never from shadow. Motion is small and conversational: typing dots, then a bubble rising from its speaker's corner.
+Each demo behaves like the app for a few seconds: something is pressed, it plays out, then it rests with a way to play it again. Passive visitors see the demos press their own controls (a ghost tap); anyone who taps takes over at once.
 
-The owner's banned list is binding on every surface: no decorative gradients, glows or glassmorphism; no pastel icon tiles; no cards inside cards; no small spaced capital labels above headings; no repeated information; no emoji; no hype words; no "AI" label; no exclamation marks in labels; no em or en dashes in any copy.
+The owner's banned list is binding everywhere: no decorative gradients, glows or glassmorphism; no sparkle, robot or brain icons and no "AI" label; no emoji; no cards inside cards; no small spaced capital labels above headings; no pastel icon tiles; no repeated information; no hype words; no exclamation marks in labels; no em or en dashes.
 
-**Key Characteristics:**
-- Cream ground, lapis fields that own whole regions, one saffron dot.
-- Chat bubbles with one squared corner on the speaker's side.
-- Host Grotesk, tight and bold for headlines; Scheherazade New for all Arabic, always with full harakat.
-- Flat. Hairline rules and colour fields instead of shadows.
-- Pill shapes for links and status; circles for avatar and replay.
+## Page structure
 
-## Colors
+1. **Top row.** Wordmark left, "Coming soon to iPhone" status pill right (it jumps to the ending).
+2. **Hero.** Headline "Learn Arabic by talking." and one line. Beside it (below it on phones) the lapis stage: Ustādh Adam's portrait with a speaking ring, his name and state, a "Hear him" pill, a voice shape, a chat thread, and the mic. On first load the whole exchange plays once, silently: Adam's line with captions lit word by word in time with his recording, then Sara's mic turn, the heard line with a saffron wavy underline under the mistake, Adam's gentle correction, the corrected line with a leaf tick, and his praise. "Hear him" plays his real recording with the live analyser driving the shape.
+3. **Inside a lesson.** A pinned scene, three screens of scroll, one beat per screen with soft snapping. Headings: "Tap a word to hear it." / "Your notebook keeps it." / "Your chapter fills in." A rail fills with scroll progress. Each beat's demo plays when it becomes active, then shows a replay button.
+   - Tap a word: كَيْفَ حَالُكِ؟ set huge. A ghost finger taps each word in reading order; its gloss opens and the small voice shape plays that slice of Adam's recording envelope. A real tap plays the real slice of his voice.
+   - Notebook: the new phrase drops in at the top with a brief lapis wash, the rows below slide down, the count ticks from 2 to 3.
+   - Chapter path: the path draws from stop to stop, each stop pops and fills lapis with a cream check, and the "Next" line updates.
+4. **Call Zayd.** "Between lessons, call Zayd." and a lapis call card: Zayd's portrait, "Ustādh Adam's assistant", the Call button. It plays once by itself when it comes into view: rings pulse out from the portrait ("Calling"), it connects, a clock runs, the voice shape moves while his greeting appears word by word (أَهْلًا يَا سَارَةُ, then the English), then the call ends gently and rests on "Call again". Zayd has no recording, so there is never audio for him, only captions and the shape.
+5. **Coming soon.** A full lapis band: حِوَار very large as one whole word, "Coming soon to iPhone.", four follow pills, a credits link.
 
-A two colour world, lapis and cream, with ink for reading and a single warm accent.
+## Colours
 
-### Primary
-- **Lapis** (#1B3DA8): The field colour. Fills the conversation stage and the closing band edge to edge, sets the wordmark and the highlighted hero word, and is the text colour of follow links on cream. Also the selection colour on cream.
-- **Deep Lapis** (#16337F): Declared darker step of lapis, held in reserve for pressed or darker field states.
-- **Lapis Hover** (#2548B6): One step lighter, the hover fill of circular controls on a lapis field.
-- **Lapis Rule** (#3A59BE): Hairline rules and outlines that sit on lapis (chat header divider, replay ring, closing note rule).
-- **Reply Tint** (#DCE5FB): Your own replies in the chat, and the hover or pressed fill of cream pills on lapis.
-- **Soft On Lapis** (#C9D6F7): Secondary text on lapis (teacher role, hint line, closing note).
+As v3, plus the two state colours that v3 used without documenting.
 
-### Secondary
-- **Saffron** (#E9A23B): The one warm note. Used as the status dot and as the selection colour inside lapis regions. Never a fill, never a button.
+- **Lapis** #1B3DA8: fields (hero stage, call card, ending band), the wordmark, the highlighted Arabic, done stops and the drawn path.
+- **Deep Lapis** #16337F, **Lapis Hover** #2548B6, **Lapis Rule** #3A59BE (hairlines on lapis).
+- **Reply Tint** #DCE5FB: your own bubbles; hover on cream controls on lapis.
+- **Soft On Lapis** #C9D6F7: secondary text on lapis.
+- **Saffron** #E9A23B: the status dot, and the wavy underline under a mistake. Never a fill or a button.
+- **Leaf** #2F6B45: the right-answer tick and the Call button (cream text, 6.3:1). **Clay** #B0683F: the end-call button (icon only).
+- **Cream** #FFFBF3 ground, **Raised Cream** #F5EEE0 for the lesson panel, **Paper Rule** #E7DFCF and **Strong Rule** #CDBFA6 hairlines, **Ink** #12141C, **Muted Ink** #4B5064.
 
-### Neutral
-- **Cream** (#FFFBF3): Page ground, teacher bubbles, follow pills, avatar, text on lapis. Also the browser theme colour.
-- **Raised Cream** (#F5EEE0): The status pill fill, one quiet step off the ground.
-- **Paper Rule** (#E7DFCF): Hairline borders and dividers on cream.
-- **Ink** (#12141C): Headlines and body text on cream, and the word gloss fill.
-- **Muted Ink** (#4B5064): Lead paragraph, point descriptions, English lines under Arabic.
-- **Typing Dot** (#7A8199): The three typing dots inside the teacher's bubble only.
-
-### Named Rules
-**The Field Rule.** Lapis is a region, not a decoration. It fills whole bands that run to the viewport edge; it does not appear as small boxes, badges or tiles on cream.
-
-**The One Saffron Rule.** Saffron appears once per view, as a small dot or as text selection inside lapis. Its rarity is the point.
-
-**The Flat Colour Rule.** Every fill is a single flat colour. Transparent tints of lapis (12% and 8% alpha) are allowed only as state washes on tappable Arabic words.
+Rules kept: lapis is a region, not a badge; every fill is flat; no shadows; no gradients (the chat thread scrolls by whole bubbles instead of fading).
 
 ## Typography
 
-**Display Font:** Host Grotesk (with a metric matched Arial fallback, then system-ui)
-**Body Font:** Host Grotesk
-**Arabic Font:** Scheherazade New (with Geeza Pro, Noto Naskh Arabic)
+Host Grotesk for all Latin, Scheherazade New for all Arabic, always with full harakat.
 
-**Character:** A crisp, slightly condensed grotesk set bold and tight for headlines, paired with a classical naskh for Arabic that is always larger than the English around it. The Latin is modern and plain; the Arabic carries the warmth.
+- **Display** 700, clamp(2.875rem, 1.5rem + 5.6vw, 6rem), line height 0.94, tracking -0.04em. On wide screens min(6rem, 6.1vw) so it never crowds the stage.
+- **Headline** 700, clamp(2.125rem, 1.4rem + 3.2vw, 3.75rem), 1, -0.037em. The call heading goes to clamp(3rem, 1rem + 4vw, 5rem) on wide screens.
+- **Caption** 500, 1.1875rem (1.3125rem wide), 1.45, -0.01em: Adam's lines in bubbles. Arabic inside a caption is 1.45em and lapis.
+- **Said** Arabic 2rem (2.25rem wide): your answers.
+- **Arabic big** clamp(3.5rem, 2.4rem + 5vw, 6.5rem): the tap-a-word phrase. **Arabic display** clamp(6rem, 3rem + 15vw, 14rem): حِوَار.
+- **Labels** 600, 0.875 to 1rem, sentence case. Clock and counts use tabular numerals.
 
-### Hierarchy
-- **Display** (700, clamp 2.75rem to 5.5rem, line height 0.98, tracking -0.035em): The single hero headline, balanced, at most 11 characters wide.
-- **Headline** (700, clamp 2.125rem to 3.5rem, 1.02, -0.03em): Section headings on cream.
-- **Headline small** (700, clamp 1.75rem to 2.75rem, 1.05, -0.03em): The heading inside the closing lapis band.
-- **Title** (600, 1.3125rem, 1.25, -0.015em): Point titles; also the teacher's name at 1.0625rem.
-- **Wordmark** (700, 1.375rem, 1, -0.02em): "Hiwār" in lapis, top left.
-- **Lead** (400, clamp 1.125rem to 1.3125rem, 1.5): The one sentence under the hero headline, max 30rem.
-- **Body** (400, 1.0625rem, 1.55): Paragraphs, max about 34rem.
-- **Label** (600, 0.875rem, 1.2): Status pill, word gloss. Sentence case.
-- **Arabic** (400, 1.875rem, 1.55; 2.375rem on desktop): Every Arabic line in a bubble, right aligned, fully vowelled.
-- **Arabic display** (400, clamp 5rem to 9rem, 1): The closing حِوَار in the lapis band.
-
-### Named Rules
-**The Harakat Rule.** Arabic is always set in Scheherazade New with full harakat, never in the Latin face and never unvowelled.
-
-**The Arabic Leads Rule.** Where Arabic and English sit together, Arabic is the larger line and comes first; the English sits beneath in muted ink at 0.9375rem (1rem on desktop).
-
-**The Sentence Case Rule.** All labels are sentence case at normal tracking. No uppercase spaced labels anywhere.
+**The Whole Word Rule.** Arabic is never split into letters or animated per character, because that breaks the joining. Arabic moves only as whole words (each in its own span) or whole lines, always with dir="rtl". SplitText is applied to English headings only.
 
 ## Layout
 
-Phones get one column. Content is inset by a fluid edge, max(1.25rem, (100% minus 74rem) / 2), which also respects safe area insets, so the page centres at 74rem on wide screens. Lapis regions ignore the inset on their outer side and bleed to the viewport edge.
+Fluid edge max(1.25rem, (100% minus 76rem) / 2) with safe-area insets. Phones: one column; the hero stage is full bleed. From 48rem the stage is a 32px-radius card. From 64rem: the hero is two columns (text, then a stage of min(38rem, 50%)); the lesson is two columns (beat list with a vertical rail, then the panel); the call is two columns; the ending puts حِوَار on the right. The lesson pins for 100svh. Touch targets are 44px or more; the mic is 76px, the call button 56px tall.
 
-From 64rem up, the hero and the points section share one grid: a text column up to 31rem, a gutter of clamp(3rem, 6vw, 6rem), then a flexible column. In the hero the lapis stage takes the right column and runs to the right edge; in the points section the heading sticks at 3rem from the top while the list scrolls beside it, and each point becomes a two column row (title, then description at 1.25 times the width).
+## Motion
 
-Spacing rhythm: 0.75rem gaps between bubbles and pills, 1.5rem between a heading and its content, 2.25rem between hero text and stage on phones, and section padding of clamp(4.5rem, 10vw, 8rem). Tap targets are at least 2.75rem (44px); follow pills are 3.25rem (52px) tall. Follow links sit in a 2 by 2 grid on phones and a row of four on desktop.
+Everything animates transform and opacity only, plus a canvas voice shape and the path's stroke offset. GSAP 3.15 drives sequences, ScrollTrigger drives the pin and scroll entrances, SplitText splits English headings, Lenis smooths wheel scrolling (touch scrolling stays native).
 
-## Elevation & Depth
+**Easings.**
+- `expo.out` for entrances and heading words (the page's signature: fast start, long soft landing).
+- `power3.out` for arrivals inside demos (bubbles, words, rows), magnetic pull, thread scrolling.
+- `back.out(2.2 to 2.6)` only for small rewards: the tick, a path stop popping.
+- `elastic.out(1, 0.45)` only for a magnetic control springing home.
+- `power2.inOut` for the path drawing and snapping. CSS presses use cubic-bezier(.34, 1.4, .64, 1) on a registered `--s` scale.
 
-This system is flat. There are no box shadows anywhere. Depth is conveyed by colour fields (cream ground versus lapis region), by the reply tint against cream bubbles, and by 1px hairline rules (Paper Rule on cream, Lapis Rule on lapis). The only element that floats is the word gloss, and it floats by being ink on cream with a small pointer, not by a shadow.
+**Timings.**
+- Hero entrance: headline words rise from their line masks, 1.1s, 70ms stagger; the lead fades up at 0.45s; the stage rises 40px from 0.98 scale at 0.3s over 1.2s; Adam's portrait and name slide in at 0.6s. Adam starts speaking at 0.9s.
+- Captions: each word lights when the recording reaches it (timings measured from the audio); unlit words sit at 28% opacity. Lines without a recording light at about 0.14s plus 45ms a letter, 0.62s for an Arabic word.
+- Bubbles arrive in 0.55s from 14px below and 0.96 scale, from their speaker's corner. Your Arabic words appear one by one, 380ms apart. The thread scrolls by whole bubbles in 0.6s.
+- Voice shape: 41 rounded bars, bell shaped so the middle is tallest, a ripple travelling outwards about 14ms a bar. Bars rise fast (45% a frame) and fall slowly (16%). Live audio uses a 256-point analyser with low frequencies at the centre. The speaking ring around Adam scales with his loudness (up to 1.28) and fades in with it.
+- Mic turn: a cream ring pulses out to 1.55 scale over 1.5s while it waits.
+- Lesson beats: the old scene leaves in 0.45s (fade and 30px up), the new one arrives after 0.25s in 0.7s (expo). Pin length three screens; snap points at each beat's middle.
+- Call: rings pulse out to 1.7 scale over 1.4s, 0.45s apart, for 2s; Arabic greeting words 560ms apart, English words 150ms apart; ends 2.6s after the greeting.
+- Presses: scale to 0.95 in 90ms, spring back in 240ms. Magnetic pull up to 10px on fine pointers only.
 
-### Named Rules
-**The No Shadow Rule.** Surfaces never cast shadows. If something needs to separate, change its fill or draw a hairline.
+**Interruption.** Each demo runs one sequence at a time; a new tap cancels the old one at its next pause. Only one voice plays at once. Audio stops when the tab is hidden. Audio never plays before a tap (Web Audio is unlocked on the tap; `navigator.audioSession` is set to playback so iPhones play it with the ring switch on silent).
 
-## Shapes
-
-Soft, conversational corners on anything that speaks, full pills on anything you tap, and square edges on regions. Chat bubbles are 22px round with one corner squared to 6px on the speaker's side (bottom left for the teacher, bottom right for you), and the typing indicator matches the teacher's shape. Links, the status chip and the replay control are full pills or circles. The desktop stage is rounded 32px on its left corners only, because its right side runs off the page. Lapis bands on phones have no radius. The favicon is the same lapis with a cream Arabic letter in a 15/64 rounded square.
-
-### Named Rules
-**The Speaker's Corner Rule.** Every bubble has exactly one squared corner, at the bottom on its speaker's side. Bubbles grow from that corner when they appear.
+**Reduced motion.** No Lenis, no pin, no SplitText, no magnetic pull, no finger, no rings. The lesson becomes three stacked cards, each with its own heading and replay, playing when scrolled into view. Captions still light word by word and bubbles still appear, as fades only. The voice shape becomes a still shape that appears and disappears. Every demo still works.
 
 ## Components
 
-### Buttons
-- **Shape:** Full pill (999px) or circle.
-- **Follow link (primary action):** Cream pill on lapis, lapis label at 600 weight 1rem, brand icon 1.25rem to its left, 52px tall, 12px by 16px padding.
-- **Hover / Focus:** Hover fills with reply tint (fine pointers only). Press scales to 0.97 and fills with reply tint, 120ms. Focus is a 3px cream outline offset 3px.
-- **Replay (circular):** 44px circle, transparent with a 1px Lapis Rule ring, cream icon. Hover fills Lapis Hover; press scales to 0.94. Hidden under reduced motion, since the conversation is already fully shown.
-- **Jump link (tertiary):** Lapis text at 600 with a 1.5px underline at 35% lapis, offset 0.3em, and a down arrow. Underline goes solid on hover; the arrow nudges down 2px on press.
-
-### Chips
-- **Status pill:** Raised cream fill, 1px Paper Rule border, ink label at 600 0.875rem, with an 8px saffron dot. States a fact ("Coming soon to iPhone"). Not interactive.
-
-### Cards / Containers
-- **None.** Content sits directly on cream or lapis. The six points are an open list divided by hairlines, not cards.
-
-### Navigation
-- **Top row:** Wordmark left, status pill right, no menu. The page's only navigation is the jump link down to the closing band.
-
-### Chat Stage (signature)
-A lapis region holding a chat header (cream circle avatar with a lapis initial, teacher name and role, replay control) above a hairline, then the bubbles. Teacher bubbles are cream, your replies are reply tint. Each bubble holds an Arabic line and its English beneath.
-
-### Tappable Arabic Word (signature)
-Each Arabic word is a button with a 1.5px dotted underline at 45% lapis. Tapping opens a gloss above it: ink pill, cream label at 600 0.875rem, 10px radius, with a small rotated square pointer. While open the word turns lapis on a 12% lapis wash. Escape or a tap elsewhere closes it.
-
-### Motion
-- **Easing:** One curve, cubic-bezier(.23, 1, .32, 1), for every movement. Plain ease for colour changes (150ms).
-- **Conversation:** Typing dots appear first (150ms fade, 220ms scale from 0.96), blink on a 1s cycle staggered 0.15s, then the bubble fades in over 200ms and rises 8px from 0.97 scale over 280ms from its speaker's corner. Your reply follows after a 450ms pause.
-- **Scroll reveals:** Point rows rise 1.25rem and fade in, and their top hairline draws from the left, driven by scroll position where supported.
-- **Gloss:** 120ms fade and 160ms rise from 0.96 scale.
-- **Reduced motion:** All of it off. The conversation shows complete, the gloss appears without movement, and press scales are removed.
+- **Bubbles:** 22px radius with one 6px corner on the speaker's side. Adam cream, you reply tint.
+- **Hear him:** cream pill on lapis, lapis label and speaker icon; shows a stop icon while playing (aria-pressed).
+- **Mic / Start again:** 76px cream circles in the same spot; the label below names the state (Answer in Arabic, Your turn, Listening, Start again).
+- **Gloss:** ink pill with a small pointer, opens above the tapped word.
+- **Replay:** 44px cream circle with a hairline, bottom right of a scene, shown when the scene has finished.
+- **Call / End:** leaf pill "Call Zayd" (then "Call again"); clay 72px circle to end.
+- **Follow pills:** cream on lapis, 52px tall, 2 by 2 on phones, a row on wider screens.
 
 ## Do's and Don'ts
 
-### Do:
-- **Do** let lapis fill whole regions that run to the viewport edge.
-- **Do** set every Arabic word in Scheherazade New with full harakat, larger than the English beside it.
-- **Do** give every bubble one squared corner (6px) on its speaker's side and grow it from there.
-- **Do** separate with 1px hairlines (#E7DFCF on cream, #3A59BE on lapis) instead of shadows or boxes.
-- **Do** keep tap targets at least 44px and every press response under 160ms.
-- **Do** keep all motion off under reduced motion, with content fully shown.
-- **Do** meet WCAG AA contrast for all text, including soft text on lapis.
+Do let the demos carry the page; keep headings to a few words; animate Arabic by whole words only; keep every demo working without sound and under reduced motion; keep page weight low (about 380 KB before audio).
 
-### Don't:
-- **Don't** use decorative gradients, glows or glassmorphism.
-- **Don't** add box shadows to any surface.
-- **Don't** use pastel icon tiles, or cards inside cards.
-- **Don't** put small spaced capital labels above headings.
-- **Don't** repeat the same information on one view.
-- **Don't** use emoji, hype words, an "AI" label, or exclamation marks in labels.
-- **Don't** use em or en dashes in any copy.
-- **Don't** use saffron as a fill, a button or a second accent.
+Don't add paragraphs or feature lists; don't fake audio for Zayd or any unrecorded line; don't animate layout properties; don't autoplay sound; don't break any rule on the banned list.

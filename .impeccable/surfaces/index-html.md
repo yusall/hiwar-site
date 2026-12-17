@@ -5,7 +5,7 @@ primary_target: "index.html"
 related_targets: []
 ---
 
-# Surface: coming soon page (index.html), v3
+# Surface: coming soon page (index.html), v4
 
 Mode: Persuade. Audience: phone visitors from a social bio link. Action: follow one of four channels. Proof: Ustādh Adam's real recorded voice, and small working demos of what the app really does. Constraints: one page, honest copy, no invented claims, no screenshots or images of the app (every demo is built in HTML, CSS and JS), audio never autoplays, total weight under about 400 KB excluding fonts.
 
@@ -21,6 +21,8 @@ FIRST VIEWPORT: Mobile: wordmark and "Coming soon to iPhone" status in a top row
 
 FORM: Brief-pinned lesson stage. seed: none (pinned). World pinned by the owner in the v2 round: "Can we make it more of a blue and cream color theme? Much more of a lighter cream color as well." Experience pinned by the owner, 17 Dec 2026: "what we need is something more accurate to the selling point of the app and that's the actual teacher itself able to speak to user so we need to make that apparent and clear and more accurate to how the app has it, and possibly animational demos for majority of features" and "I don't want screenshots by the way I want it interactive and on the website itself and animations etc". Signature interaction: hear Adam, then answer with the mic. Motion grammar: transform and opacity only; caption words brighten in time with the audio; reply words rise in with a 70ms stagger; listening rings scale out from the mic; stars pop when a part is done; presses scale to .97 or .94; scroll-driven reveals on the points; all decorative motion off under reduced motion, every demo still works.
 
-HONESTY: Show only what the app does today. Never show the assistant teacher being built (Zayd). The demos are previews: the microphone is never switched on, and the page says so.
+HONESTY: Show only what the app does. Zayd, Ustādh Adam's assistant, takes the live call between lessons (owner, 17 Dec 2026); he has no recording, so his demo shows captions and a voice shape only, never audio. The demos are previews: the microphone is never switched on, and the page says so.
+
+V4 (owner, 17 Dec 2026): "I don't want loads of words and descriptions I just want some cool cool demos"; each demo plays like the app for a few seconds, then rests with a replay. GSAP, ScrollTrigger, SplitText and Lenis are vendored in vendor/ (licences in LICENCES.md). Motion and structure are in DESIGN.md.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

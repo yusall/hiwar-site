@@ -26,11 +26,11 @@ You learn by joining short real conversations, led by a teacher, Ustādh Adam, w
 
 ## Capabilities and Constraints
 
-The app will have: conversation lessons (a short talk you listen to, then join), speaking practice with the microphone, a teacher who remembers you, a notebook of your words, short sittings, and it is free to start. It is not released yet. No App Store link exists.
+The app will have: conversation lessons (a short talk you listen to, then join), speaking practice with the microphone, a teacher who remembers you, a notebook of your words, short sittings, and it is free to start. Ustādh Adam teaches every lesson. Zayd (زَيْدٌ), Ustādh Adam's assistant, answers questions and takes the live call between lessons (owner, 17 Dec 2026). It is not released yet. No App Store link exists.
 
 ## Brand Commitments
 
-- Name: Hiwār, Arabic حِوَار. Teacher: Ustādh Adam.
+- Name: Hiwār, Arabic حِوَار. Teacher: Ustādh Adam. Assistant: Zayd.
 - Blue and cream colour theme, light cream base (owner, Dec 2026).
 - Arabic set in Scheherazade New, always with full harakat.
 - British English. No em or en dashes. No hype words, no "AI" label, no emoji, no exclamation marks in labels.

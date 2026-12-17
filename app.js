@@ -240,7 +240,7 @@
 
     const shape = voiceShape($(".vshape", talk), {
       color: CREAM,
-      onLevel(l) { if (ring) { ring.style.opacity = l > 0.02 ? Math.min(0.9, l * 3) : 0; if (!calm()) ring.style.transform = `scale(${1 + l * 0.35})`; } }
+      onLevel(l) { if (ring) { ring.style.opacity = l > 0.02 ? Math.min(1, 0.35 + l * 2.5) : 0; if (!calm()) ring.style.transform = `scale(${1 + l * 0.28})`; } }
     });
     const setState = s => showOne(states, s, "s");
     const setLabel = k => {
@@ -249,8 +249,11 @@
       if (k === "turn" && hasG && !calm()) pulseTween = G.fromTo(pulse, { opacity: 0.8, scale: 1 }, { opacity: 0, scale: 1.55, duration: 1.5, ease: "power2.out", repeat: -1 });
     };
     const scrollThread = () => {
-      const over = Math.max(0, list.scrollHeight - thread.clientHeight);
-      thread.classList.toggle("over", over > 0);
+      // Scroll by whole bubbles, so the top one is never cut in half
+      const H = thread.clientHeight, total = list.scrollHeight;
+      let over = 0;
+      for (const m of $$(".msg", list)) { if (total - m.offsetTop <= H) { over = m.offsetTop; break; } over = m.offsetTop; }
+      if (total <= H) over = 0;
       if (hasG) G.to(list, { y: -over, duration: calm() ? 0 : 0.6, ease: "power3.out" });
       else list.style.transform = `translateY(${-over}px)`;
     };
@@ -266,7 +269,6 @@
       audio.stop();
       $$(".msg:not(.first)", list).forEach(m => m.remove());
       if (hasG) G.set(list, { y: 0 });
-      thread.classList.remove("over");
       first.classList.remove("sync");
       firstWords.forEach(w => w.classList.remove("lit"));
       talk.classList.remove("finished", "listening");
@@ -579,6 +581,16 @@
       });
     });
     endb.addEventListener("click", () => end(true));
+    // Zayd has no recording, so the first time the card comes into view it plays the call once, silently
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(es => {
+        if (!es.some(e => e.isIntersecting)) return;
+        io.disconnect();
+        if (call.dataset.state !== "idle") return;
+        setTimeout(() => { if (call.dataset.state === "idle") { ghostPress(callb); callb.click(); } }, 500);
+      }, { rootMargin: "0px 0px -30% 0px", threshold: 0.35 });
+      io.observe(call);
+    }
   }
 
   /* ================= Motion: smooth scroll, kinetic type, pinned lesson ================= */
@@ -646,10 +658,10 @@
         if (sp && sp.words) G.fromTo(sp.words, { yPercent: wide() ? 40 : 110, opacity: wide() ? 0.4 : 1 }, { yPercent: 0, opacity: 1, duration: 0.8, stagger: 0.05, ease: "expo.out", overwrite: true });
         if (prev >= 0) {
           scenes[prev].stop();
-          G.to(sceneEls[prev], { opacity: 0, y: i > prev ? -30 : 30, duration: 0.45, ease: "power2.in", onComplete: () => { if (active !== prev) sceneEls[prev].classList.remove("is-on"); } });
+          G.to(sceneEls[prev], { opacity: 0, y: i > prev ? -30 : 30, duration: 0.45, ease: "power2.in", overwrite: true, onComplete: () => { if (active !== prev) sceneEls[prev].classList.remove("is-on"); } });
         }
         sceneEls[i].classList.add("is-on");
-        G.fromTo(sceneEls[i], { opacity: 0, y: prev < 0 ? 0 : (i > prev ? 40 : -40) }, { opacity: 1, y: 0, duration: 0.7, delay: prev < 0 ? 0 : 0.25, ease: "expo.out" });
+        G.fromTo(sceneEls[i], { opacity: 0, y: prev < 0 ? 0 : (i > prev ? 40 : -40) }, { opacity: 1, y: 0, duration: 0.7, delay: prev < 0 ? 0 : 0.25, ease: "expo.out", overwrite: true });
         scenes[i].play();
       };
       sceneEls.forEach((el, k) => { if (k) { el.classList.remove("is-on"); } });
@@ -660,8 +672,9 @@
       ScrollTrigger.create({
         trigger: $(".lpin", lesson),
         start: "top top",
-        end: () => "+=" + window.innerHeight * 2.4,
+        end: () => "+=" + window.innerHeight * 3,
         pin: true,
+        snap: { snapTo: [0, 1 / 6, 3 / 6, 5 / 6, 1], duration: { min: 0.25, max: 0.6 }, delay: 0.12, ease: "power2.inOut" },
         anticipatePin: 1,
         onEnter: () => { if (active < 0) go(0); },
         onUpdate: self => {
