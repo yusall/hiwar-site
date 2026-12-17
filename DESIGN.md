@@ -146,7 +146,7 @@ components:
 
 **Creative North Star: "Lapis and Paper, and a voice"**
 
-The world is unchanged from v3: the blue and cream of Iznik tiles and illuminated manuscripts as flat modern fields. What v4 adds is life. The page is a set of short, working demos built in HTML, CSS and JS, never screenshots, and almost no words: one short heading per section, and the Arabic and English lines inside the demos. Ustādh Adam's real voice is the centrepiece, and a voice shape drawn from that real audio makes "a teacher who talks with you" obvious even with the sound off.
+The world is unchanged from v3: the blue and cream of Iznik tiles and illuminated manuscripts as flat modern fields. What v4 adds is life. The page is a set of short, working demos built in HTML, CSS and JS, never screenshots, and almost no words: one short heading per section, and the Arabic and English lines inside the demos. Real voices are the centrepiece: Ustādh Adam, Sara (the learner) and Zayd. A voice shape drawn from the real audio makes "a teacher who talks with you" obvious even with the sound off.
 
 Each demo behaves like the app for a few seconds: something is pressed, it plays out, then it rests with a way to play it again. Passive visitors see the demos press their own controls (a ghost tap); anyone who taps takes over at once.
 
@@ -155,12 +155,12 @@ The owner's banned list is binding everywhere: no decorative gradients, glows or
 ## Page structure
 
 1. **Top row.** Wordmark left, "Coming soon to iPhone" status pill right (it jumps to the ending).
-2. **Hero.** Headline "Learn Arabic by talking." and one line. Beside it (below it on phones) the lapis stage: Ustādh Adam's portrait with a speaking ring, his name and state, a "Hear him" pill, a voice shape, a chat thread, and the mic. On first load the whole exchange plays once, silently: Adam's line with captions lit word by word in time with his recording, then Sara's mic turn, the heard line with a saffron wavy underline under the mistake, Adam's gentle correction, the corrected line with a leaf tick, and his praise. "Hear him" plays his real recording with the live analyser driving the shape.
-3. **Inside a lesson.** A pinned scene, three screens of scroll, one beat per screen with soft snapping. Headings: "Tap a word to hear it." / "Your notebook keeps it." / "Your chapter fills in." A rail fills with scroll progress. Each beat's demo plays when it becomes active, then shows a replay button.
+2. **Hero.** Headline "Learn Arabic by talking." and one line. Beside it (below it on phones) the lapis stage: Ustādh Adam's portrait with a speaking ring, his name and state, a "Hear him" pill, a voice shape, a chat thread, and the mic. The exchange is five recorded clips: adam-ismi, sara-wrong, adam-nearly, sara-right, adam-ahsanti. On first load it plays once, silently: captions light word by word on each clip's measured timings and the shape follows each clip's measured loudness. Sara's mistake gets a saffron wavy underline, her fix a leaf tick. Any tap (Hear him, the mic, Start again) plays it with sound: Hear him and Start again play all five clips from the top, the mic carries on from Sara's turn. The live analyser drives the shape for whichever clip is playing; Sara's turns draw it in a softer cream (55%).
+3. **Inside a lesson.** A pinned scene, three screens of scroll, one beat per screen with soft snapping. Headings: "Tap a word to hear it." / "Your notebook keeps it." / "Chapter by chapter." (the only beat with a line under it: "Finish them all and you'll understand Arabic and speak it.") A rail fills with scroll progress. Each beat's demo plays when it becomes active, then shows a replay button.
    - Tap a word: كَيْفَ حَالُكِ؟ set huge. A ghost finger taps each word in reading order; its gloss opens and the small voice shape plays that slice of Adam's recording envelope. A real tap plays the real slice of his voice.
    - Notebook: the new phrase drops in at the top with a brief lapis wash, the rows below slide down, the count ticks from 2 to 3.
-   - Chapter path: the path draws from stop to stop, each stop pops and fills lapis with a cream check, and the "Next" line updates.
-4. **Call Zayd.** "Between lessons, call Zayd." and a lapis call card: Zayd's portrait, "Ustādh Adam's assistant", the Call button. It plays once by itself when it comes into view: rings pulse out from the portrait ("Calling"), it connects, a clock runs, the voice shape moves while his greeting appears word by word (أَهْلًا يَا سَارَةُ, then the English), then the call ends gently and rests on "Call again". Zayd has no recording, so there is never audio for him, only captions and the shape.
+   - Chapter by chapter: as in the app, an illustrated chapter banner sits above the path (Chapter 2, الْعَائِلَةُ: a sand wall with a step, an arched door, a palm, a faceless family of three). The path draws from stop to stop through the chapter's lessons to its exam; each stop pops and fills lapis with a cream check. When the last stop is reached, the banner slides left to Chapter 3, الْبَيْتُ (the door now shows a bed, a wooden shutter on the wall), hinting at the chapters ahead. No minutes or "short sittings" anywhere (owner, 17 Dec 2026).
+4. **Call Zayd.** "Between lessons, call Zayd." and a lapis call card: Zayd's portrait, "Ustādh Adam's assistant", the Call button. It plays once by itself when it comes into view: rings pulse out from the portrait ("Calling"), it connects, a clock runs, the voice shape moves while his greeting appears word by word (أَهْلًا يَا سَارَةُ, then the English), then the call ends gently and rests on "Call again". The greeting is his recorded clip (zayd-hello), lit word by word on its timings. The play on scroll is silent; a tap on Call plays his voice.
 5. **Coming soon.** A full lapis band: حِوَار very large as one whole word, "Coming soon to iPhone.", four follow pills, a credits link.
 
 ## Colours
@@ -173,6 +173,7 @@ As v3, plus the two state colours that v3 used without documenting.
 - **Soft On Lapis** #C9D6F7: secondary text on lapis.
 - **Saffron** #E9A23B: the status dot, and the wavy underline under a mistake. Never a fill or a button.
 - **Leaf** #2F6B45: the right-answer tick and the Call button (cream text, 6.3:1). **Clay** #B0683F: the end-call button (icon only).
+- **Illustration** (chapter banners only): sky #DCE5FB, sand wall #E6D3AE, palm trunk #7A5A3A, fronds #4F7A4A, wood #9A6B45, ink outlines 1.6px. Flat fills, no gradients, faceless people as in the app.
 - **Cream** #FFFBF3 ground, **Raised Cream** #F5EEE0 for the lesson panel, **Paper Rule** #E7DFCF and **Strong Rule** #CDBFA6 hairlines, **Ink** #12141C, **Muted Ink** #4B5064.
 
 Rules kept: lapis is a region, not a badge; every fill is flat; no shadows; no gradients (the chat thread scrolls by whole bubbles instead of fading).
@@ -212,7 +213,8 @@ Everything animates transform and opacity only, plus a canvas voice shape and th
 - Voice shape: 41 rounded bars, bell shaped so the middle is tallest, a ripple travelling outwards about 14ms a bar. Bars rise fast (45% a frame) and fall slowly (16%). Live audio uses a 256-point analyser with low frequencies at the centre. The speaking ring around Adam scales with his loudness (up to 1.28) and fades in with it.
 - Mic turn: a cream ring pulses out to 1.55 scale over 1.5s while it waits.
 - Lesson beats: the old scene leaves in 0.45s (fade and 30px up), the new one arrives after 0.25s in 0.7s (expo). Pin length three screens; snap points at each beat's middle.
-- Call: rings pulse out to 1.7 scale over 1.4s, 0.45s apart, for 2s; Arabic greeting words 560ms apart, English words 150ms apart; ends 2.6s after the greeting.
+- Call: rings pulse out to 1.7 scale over 1.4s, 0.45s apart, for 2s; greeting words rise in (0.4s) on the clip's timings; ends 2.6s after the greeting.
+- Chapter banner: the path draws one segment in 0.6s (power2.inOut), stops pop with back.out; then the banner slides a full width in 0.9s (expo.inOut) and the new chapter label rises in after 0.35s. Reduced motion: a 0.5s crossfade.
 - Presses: scale to 0.95 in 90ms, spring back in 240ms. Magnetic pull up to 10px on fine pointers only.
 
 **Interruption.** Each demo runs one sequence at a time; a new tap cancels the old one at its next pause. Only one voice plays at once. Audio stops when the tab is hidden. Audio never plays before a tap (Web Audio is unlocked on the tap; `navigator.audioSession` is set to playback so iPhones play it with the ring switch on silent).
@@ -233,4 +235,4 @@ Everything animates transform and opacity only, plus a canvas voice shape and th
 
 Do let the demos carry the page; keep headings to a few words; animate Arabic by whole words only; keep every demo working without sound and under reduced motion; keep page weight low (about 380 KB before audio).
 
-Don't add paragraphs or feature lists; don't fake audio for Zayd or any unrecorded line; don't animate layout properties; don't autoplay sound; don't break any rule on the banned list.
+Don't add paragraphs or feature lists; don't fake audio for any line without a recording; don't mention price or free (owner, 17 Dec 2026); don't animate layout properties; don't autoplay sound; don't break any rule on the banned list.

@@ -294,3 +294,37 @@ html:not(.js) .mic,html:not(.js) .hear,html:not(.js) .callb,html:not(.js) .repla
   .lesson.stacked .scene>h2{grid-column:1;grid-row:1/span 4;margin:0}
   .lesson.stacked .book{padding:3rem}
 }
+
+/* Chapter by chapter: the chapter banner above the path */
+.bline{margin-top:.625rem;font-size:1.0625rem;line-height:1.45;color:var(--muted);max-width:22rem;text-wrap:pretty}
+.scene.path{gap:.75rem;padding-bottom:3.75rem}
+.chap{width:min(100%,22rem)}
+.banner{position:relative;display:grid;aspect-ratio:16/7;border:1px solid var(--line-2);border-radius:1.125rem;overflow:hidden;background:#DCE5FB}
+.banner .bn{grid-area:1/1;width:100%;height:100%}
+.clabel{display:grid;margin-top:.5rem}
+.cl{grid-area:1/1;display:flex;align-items:baseline;justify-content:space-between;gap:1rem;opacity:0}
+.cl.is-on{opacity:1}
+.cl small{font:600 .9375rem/1.2 var(--text);color:var(--muted)}
+.cl [lang="ar"]{font-size:1.875rem;line-height:1.25;color:var(--ink)}
+.lesson.pinned .scene.path .map{height:min(13rem,26svh)}
+@media (min-width:64rem){
+  .scene.path{grid-template-columns:minmax(0,24rem) auto;column-gap:3rem;align-items:center;justify-content:center}
+  .chap{width:100%}
+  .cl [lang="ar"]{font-size:2.25rem}
+  .lesson.pinned .scene.path .map{height:min(24rem,52svh)}
+  .scene.path .replay{grid-column:auto}
+}
+.lesson.pinned .scene.path .map{height:min(15.5rem,30svh)}
+@media (min-width:64rem){
+  .lesson.pinned .scene.path .map{height:min(24rem,52svh)}
+  .scene.path{grid-template-columns:minmax(0,28rem) auto}
+}
+.lesson.stacked .scene>h2{margin-bottom:1rem}
+.lesson.stacked .scene.words>h2{margin-bottom:4.5rem}
+.lesson.stacked .scene>.bline{justify-self:start;margin:0 0 1.5rem}
+.lesson.stacked .scene.path .map{width:auto;height:min(20rem,55svh);max-width:100%}
+@media (min-width:64rem){
+  .lesson.stacked .scene>h2{grid-row:1;align-self:end}
+  .lesson.stacked .scene>.bline{grid-column:1;grid-row:2;align-self:start}
+  .lesson.stacked .scene.words>h2{margin:0}
+}

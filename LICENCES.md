@@ -26,12 +26,19 @@ All four files were taken unchanged from the official npm packages (`gsap@3.15.1
 
 ## Audio (in `audio/`)
 
-`adam-ismi` and `adam-kayfa` (`.m4a` and `.mp3`) are Ustādh Adam's voice from the Hiwār app, owned by Hiwār. The voice shapes on the page are drawn from these real recordings: live from the Web Audio analyser while they play, and from their loudness measured offline when the sound is off. Zayd and the other lines on the page have no recordings, so they show captions and a voice shape only, never audio.
+All clips are `.m4a` and `.mp3`, owned by Hiwār.
+
+- `adam-ismi`, `adam-kayfa`: Ustādh Adam's voice from the Hiwār app.
+- `adam-nearly`, `adam-ahsanti`: Ustādh Adam, ElevenLabs voice "Omar".
+- `sara-wrong`, `sara-right`: Sara, the learner, ElevenLabs voice "Lucy".
+- `zayd-hello`: Zayd, ElevenLabs voice "Ameen".
+
+The ElevenLabs clips were generated on the owner's ElevenLabs account (24 kHz mono), under that account's ElevenLabs terms. The voice shapes on the page are drawn from these recordings: live from the Web Audio analyser while they play, and from their loudness measured offline when the sound is off.
 
 ## Icons and drawings
 
 - Brand icons for TikTok, Instagram, YouTube and Snapchat: Simple Icons, CC0 1.0 (public domain), https://simpleicons.org
-- Ustādh Adam and Zayd portraits, the microphone, speaker, phone, check and replay icons, the chapter path and the favicon: drawn for Hiwār as inline SVG, owned by Hiwār.
+- Ustādh Adam and Zayd portraits, the chapter banners (family and house scenes), the microphone, speaker, phone, check and replay icons, the chapter path and the favicon: drawn for Hiwār as inline SVG, owned by Hiwār.
 
 ## Images
 
