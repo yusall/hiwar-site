@@ -69,7 +69,7 @@ h1{font:700 clamp(2.875rem,1.5rem + 5.6vw,6rem)/.94 var(--text);letter-spacing:-
 .hl{color:var(--blue)}
 .lead{margin-top:1.125rem;font-size:clamp(1.125rem,1rem + .5vw,1.375rem);line-height:1.45;color:var(--muted);max-width:24rem;text-wrap:pretty}
 
-.talk{margin-top:1.75rem;background:var(--blue);color:var(--cream);padding:1.25rem var(--edge-r) 1.5rem var(--edge-l)}
+.talk{margin:1.75rem max(.75rem,env(safe-area-inset-right)) 0 max(.75rem,env(safe-area-inset-left));border-radius:1.75rem;background:var(--blue);color:var(--cream);padding:1.25rem 1.125rem 1.5rem}
 .shead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;column-gap:.75rem;row-gap:.375rem}
 .shead .face{grid-row:1/3}
 .shead .vshape{grid-column:2/4;grid-row:2}
