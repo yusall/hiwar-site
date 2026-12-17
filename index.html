@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>Hiwār | Learn Arabic by talking. Coming soon to iPhone</title>
-<meta name="description" content="Hiwār is an iPhone app for learning Arabic through real conversations, led by a teacher, Ustādh Adam. Free to start. Coming soon.">
+<meta name="description" content="Hiwār is an iPhone app for learning Arabic by talking with your teacher, Ustādh Adam. Coming soon.">
 <meta name="theme-color" content="#FFFBF3">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hiwār: learn Arabic by talking">
-<meta property="og:description" content="An iPhone app for learning Arabic through real conversations, led by a teacher who remembers you. Coming soon.">
+<meta property="og:description" content="An iPhone app for learning Arabic by talking with your teacher, Ustādh Adam. Coming soon.">
 <meta property="og:url" content="https://yusall.github.io/hiwar-site/">
 <meta property="og:image" content="https://yusall.github.io/hiwar-site/share.png">
 <meta property="og:image:width" content="1200">
@@ -20,15 +20,14 @@
 <link rel="preload" href="fonts/HostGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ScheherazadeNew-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.hiwarReady)document.documentElement.classList.remove("js")},3000)</script>
+<script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.hiwarReady)document.documentElement.classList.remove("js")},4000)</script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/SplitText.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
 <script src="app.js" defer></script>
 </head>
 <body>
-<header class="top">
-  <p class="mark">Hiwār</p>
-  <p class="status"><span class="dot" aria-hidden="true"></span>Coming soon to iPhone</p>
-</header>
-
 <svg class="defs" aria-hidden="true" focusable="false">
   <defs>
     <clipPath id="disc"><circle cx="32" cy="32" r="32"/></clipPath>
@@ -42,235 +41,172 @@
         <path d="M20.6 21.2c.5-6.8 5.4-11.2 11.4-11.2s10.9 4.4 11.4 11.2c-3.4-1.2-7.2-1.8-11.4-1.8s-8 .6-11.4 1.8z" fill="#FFFBF3" stroke="#12141C" stroke-width="1.8" stroke-linejoin="round"/>
       </g>
     </symbol>
+    <symbol id="zayd" viewBox="0 0 64 64">
+      <g clip-path="url(#disc)">
+        <rect width="64" height="64" fill="#F5EEE0"/>
+        <path d="M3.5 68c0-15.5 12.6-25 28.5-25s28.5 9.5 28.5 25z" fill="#2F6B45" stroke="#12141C" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M25.5 43.6c1.6 2.6 3.8 3.9 6.5 3.9s4.9-1.3 6.5-3.9" fill="none" stroke="#12141C" stroke-width="1.7" stroke-linecap="round"/>
+        <ellipse cx="32" cy="28.5" rx="11.75" ry="13.5" fill="#B98560" stroke="#12141C" stroke-width="1.8"/>
+        <path d="M21.4 33.6c1.4 5.9 5.3 9.2 10.6 9.2s9.2-3.3 10.6-9.2c-2.9 1.1-6.4 1.7-10.6 1.7s-7.7-.6-10.6-1.7z" fill="#2B2320" stroke="#12141C" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M20.1 26.4c-.6-8.6 4.8-14.4 11.9-14.4 7.3 0 12.6 5.6 11.9 14.4-1.6-3.6-4.2-5.9-7.6-6.6-3 1.9-7.6 2.6-12.3 2.1-1.7 1-3.1 2.4-3.9 4.5z" fill="#2B2320" stroke="#12141C" stroke-width="1.8" stroke-linejoin="round"/>
+      </g>
+    </symbol>
     <symbol id="i-mic" viewBox="0 0 24 24"><rect x="8.75" y="2.75" width="6.5" height="12" rx="3.25" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M3.5 9.25h3.25L11.5 5v14l-4.75-4.25H3.5z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M15 9a4.2 4.2 0 0 1 0 6M17.75 6.25a8 8 0 0 1 0 11.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5" fill="currentColor"/></symbol>
     <symbol id="i-again" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v3.9h3.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><path d="M8.1 3.6 5.4 4.4c-1 .3-1.6 1.3-1.4 2.3 1.4 6.6 6.7 11.9 13.3 13.3 1 .2 2-.4 2.3-1.4l.8-2.7c.2-.7-.1-1.4-.8-1.8l-2.7-1.5c-.6-.3-1.4-.2-1.9.3l-1.2 1.2a10.4 10.4 0 0 1-4.6-4.6l1.2-1.2c.5-.5.6-1.3.3-1.9L9.9 4.4c-.4-.7-1.1-1-1.8-.8z" fill="currentColor"/></symbol>
-    <path id="star8" d="M0 -15 4.39 -10.61 10.61 -10.61 10.61 -4.39 15 0 10.61 4.39 10.61 10.61 4.39 10.61 0 15 -4.39 10.61 -10.61 10.61 -10.61 4.39 -15 0 -10.61 -4.39 -10.61 -10.61 -4.39 -10.61Z"/>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5.5 12.5 4.25 4.25L18.5 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <path id="star8" d="M0 -15 4.39 -10.61 10.61 -10.61 10.61 -4.39 15 0 10.61 4.39 10.61 10.61 4.39 10.61 0 15 -4.39 10.61 -10.61 10.61 -10.61 4.39 -15 0 -10.61 -4.39 -10.61 -10.61 -4.39 -10.61Z"/>
   </defs>
 </svg>
+
+<header class="top">
+  <p class="mark">Hiwār</p>
+  <a class="status" href="#follow"><span class="dot" aria-hidden="true"></span>Coming soon to iPhone</a>
+</header>
 
 <main>
   <section class="hero" aria-labelledby="hero-h">
     <div class="intro">
-      <h1 id="hero-h">Learn Arabic by <span class="hl">talking</span>.</h1>
-      <p class="lead">Hiwār teaches you Arabic through real conversations, one at a time. Your teacher, Ustādh Adam, speaks with you and helps you answer.</p>
-      <a class="jump" href="#follow">Follow along<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <h1 id="hero-h" class="kinetic">Learn Arabic by <span class="hl">talking.</span></h1>
+      <p class="lead">Ustādh Adam speaks with you, listens, and helps you say it right.</p>
     </div>
 
-    <section class="stage turn" aria-labelledby="turn-h" data-step="0">
-      <h2 id="turn-h" class="sr">Try a moment from a lesson with Ustādh Adam</h2>
-      <div class="parts">
-        <span class="partbar" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i></span>
-        <p>Part 3 of 5: Talk</p>
-      </div>
-
-      <div class="tcard">
-        <div class="thead">
-          <span class="face"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#adam"/></svg><span class="halo" aria-hidden="true"></span></span>
-          <div class="twho">
-            <p class="tname">Ustādh Adam</p>
-            <p class="tstate"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="tstate-t">Your teacher</span></p>
-          </div>
+    <div class="stage talk" role="group" aria-label="A moment from a lesson with Ustādh Adam">
+      <div class="shead">
+        <span class="face" aria-hidden="true"><span class="ring"></span><svg viewBox="0 0 64 64"><use href="#adam"/></svg></span>
+        <div class="who">
+          <p class="name">Ustādh Adam</p>
+          <p class="state" aria-hidden="true"><span class="st is-on" data-s="idle">Your teacher</span><span class="st" data-s="speak">Speaking</span><span class="st" data-s="listen">Listening to you</span></p>
         </div>
-
-        <div class="tlines">
-          <p class="tline is-on" data-k="0"><span class="wo" data-t="0">To</span> <span class="wo" data-t=".18">say</span> <span class="wo" data-t=".46">yours,</span> <span class="wo" data-t="1.54">say</span> <span class="wo" data-t="1.8"><span class="ari" lang="ar" dir="rtl">اِسْمِي</span>,</span> <span class="wo" data-t="2.96">then</span> <span class="wo" data-t="3.4">your</span> <span class="wo" data-t="3.92">own</span> <span class="wo" data-t="4.2">name.</span></p>
-          <p class="tline" data-k="1"><span class="wo">Nearly.</span> <span class="wo"><span class="ari" lang="ar" dir="rtl">اِسْمُ</span></span> <span class="wo">is</span> <span class="wo">“name”.</span> <span class="wo">Say</span> <span class="wo"><span class="ari" lang="ar" dir="rtl">اِسْمِي</span></span> <span class="wo">for</span> <span class="wo">“my</span> <span class="wo">name”.</span></p>
-          <p class="tline" data-k="2"><span class="wo"><span class="ari" lang="ar" dir="rtl">أَحْسَنْتِ</span>,</span> <span class="wo">Sara.</span> <span class="wo">That</span> <span class="wo">was</span> <span class="wo">just</span> <span class="wo">right.</span></p>
-        </div>
-
-        <button class="hear" type="button" aria-pressed="false">
+        <button class="hear" type="button" aria-pressed="false" aria-label="Hear Ustādh Adam" data-magnetic>
           <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-speaker"/></svg><svg class="i-stop" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-stop"/></svg>
-          <span class="hear-t">Hear Ustādh Adam</span>
+          <span aria-hidden="true">Hear him</span>
         </button>
-        <audio class="voice" preload="none">
-          <source src="audio/adam-ismi.m4a" type="audio/mp4">
-          <source src="audio/adam-ismi.mp3" type="audio/mpeg">
-        </audio>
       </div>
 
-      <div class="answer">
-        <div class="heard">
-          <p class="hline prompt is-on" data-k="0">Your turn. Tell him your name.</p>
-          <p class="hline" aria-hidden="true" data-k="1" lang="ar" dir="rtl">«<span class="hw miss">اِسْمُ</span> <span class="hw">سَارَةُ</span>»</p>
-          <p class="hline" aria-hidden="true" data-k="2" lang="ar" dir="rtl"><span class="tick"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span>«<span class="hw">اِسْمِي</span> <span class="hw">سَارَةُ</span>»</p>
-        </div>
-        <div class="mics">
-          <span class="micwrap">
-            <span class="ring" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span>
-            <button class="mic" type="button" aria-label="Answer in Arabic" aria-describedby="turn-note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mic"/></svg></button>
-          </span>
-          <button class="again" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-again"/></svg>Start again</button>
-        </div>
-        <p class="miclabel" aria-hidden="true"><span data-k="0" class="is-on">Answer in Arabic</span><span data-k="l">Listening</span><span data-k="1">Try again</span></p>
+      <canvas class="vshape" aria-hidden="true"></canvas>
+
+      <div class="thread"><div class="tlist" aria-live="polite" aria-relevant="additions">
+        <div class="msg adam first"><p class="cap"><span class="w" data-t="0">To</span> <span class="w" data-t=".18">say</span> <span class="w" data-t=".46">yours,</span> <span class="w" data-t="1.54">say</span> <span class="w" data-t="1.8"><span class="ar" lang="ar" dir="rtl">اِسْمِي</span>,</span> <span class="w" data-t="2.96">then</span> <span class="w" data-t="3.4">your</span> <span class="w" data-t="3.92">own</span> <span class="w" data-t="4.2">name.</span></p></div>
+      </div></div>
+
+      <template id="t-you-1"><div class="msg you"><p class="said" lang="ar" dir="rtl"><span class="w miss">اِسْمُ</span> <span class="w">سَارَةُ</span></p></div></template>
+      <template id="t-adam-1"><div class="msg adam"><p class="cap"><span class="w">Nearly.</span> <span class="w">Say</span> <span class="w"><span class="ar" lang="ar" dir="rtl">اِسْمِي</span></span> <span class="w">for</span> <span class="w">“my</span> <span class="w">name”.</span></p></div></template>
+      <template id="t-you-2"><div class="msg you"><p class="said" lang="ar" dir="rtl"><span class="w">اِسْمِي</span> <span class="w">سَارَةُ</span><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span></p></div></template>
+      <template id="t-adam-2"><div class="msg adam"><p class="cap"><span class="w"><span class="ar" lang="ar" dir="rtl">أَحْسَنْتِ</span>,</span> <span class="w">Sara.</span> <span class="w">Just</span> <span class="w">right.</span></p></div></template>
+
+      <div class="dock">
+        <span class="micwrap">
+          <span class="pulse" aria-hidden="true"></span>
+          <button class="mic" type="button" aria-label="Answer in Arabic" aria-describedby="mic-note" data-magnetic><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mic"/></svg></button>
+          <button class="again" type="button" aria-label="Start again" data-magnetic><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-again"/></svg></button>
+        </span>
+        <p class="miclabel" aria-hidden="true"><span class="ml is-on" data-k="answer">Answer in Arabic</span><span class="ml" data-k="turn">Your turn</span><span class="ml" data-k="listen">Listening</span><span class="ml" data-k="done">Start again</span></p>
       </div>
-      <p class="note" id="turn-note">You play Sara here. It’s only a preview, so your microphone stays off.</p>
+      <p class="note" id="mic-note">You play Sara. A preview, so your microphone stays off.</p>
       <p class="sr" aria-live="polite" data-live></p>
-    </section>
+    </div>
   </section>
 
-  <section class="points" aria-labelledby="points-h">
-    <h2 id="points-h">What it will have</h2>
-    <ul>
-      <li class="feat">
-        <div class="ftext"><h3>Conversation lessons</h3><p>Every lesson is a short talk you listen to, then join.</p></div>
-        <div class="demo words" role="group" aria-label="Try it: see what each word means">
-          <p class="gline" lang="ar" dir="rtl">
-            <span class="gw"><button class="gb" type="button" aria-expanded="false" aria-describedby="gm1">مِنْ</button><span class="gm" id="gm1" dir="ltr" lang="en">from</span></span>
-            <span class="gw"><button class="gb" type="button" aria-expanded="false" aria-describedby="gm2">أَيْنَ</button><span class="gm" id="gm2" dir="ltr" lang="en">where</span></span>
-            <span class="gw"><button class="gb" type="button" aria-expanded="false" aria-describedby="gm3">أَنْتَ؟</button><span class="gm" id="gm3" dir="ltr" lang="en">you (to a man)</span></span>
+  <section class="lesson" aria-label="Inside a lesson">
+    <div class="lpin">
+      <div class="beats">
+        <div class="beat is-on" data-b="0"><h2 class="kinetic">Tap a word to hear it.</h2></div>
+        <div class="beat" data-b="1"><h2 class="kinetic">Your notebook keeps it.</h2></div>
+        <div class="beat" data-b="2"><h2 class="kinetic">Your chapter fills in.</h2></div>
+        <span class="rail" aria-hidden="true"><i></i></span>
+      </div>
+
+      <div class="panel">
+        <div class="scene words is-on" data-b="0" role="group" aria-label="Tap a word to hear Ustādh Adam say it">
+          <p class="big" lang="ar" dir="rtl">
+            <span class="gw"><button class="gb" type="button" data-from="0" data-to=".27" aria-label="كَيْفَ, how. Hear it">كَيْفَ</button><span class="gm" dir="ltr" lang="en" aria-hidden="true">how</span></span>
+            <span class="gw"><button class="gb" type="button" data-from=".25" data-to="1.04" aria-label="حَالُكِ, are you, to a woman. Hear it">حَالُكِ؟</button><span class="gm" dir="ltr" lang="en" aria-hidden="true">are you (to a woman)</span></span>
           </p>
-          <p class="gen">Where are you from?</p>
-          <p class="dhint"><span class="touch">Tap</span><span class="mouse">Click</span> a word to see what it means.</p>
+          <canvas class="vshape small" aria-hidden="true"></canvas>
+          <p class="en">How are you?</p>
+          <span class="finger" aria-hidden="true"></span>
+          <button class="replay" type="button" aria-label="Play this again" data-magnetic><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-again"/></svg></button>
         </div>
-      </li>
 
-      <li class="feat">
-        <div class="ftext"><h3>Speaking practice</h3><p>Say your answers out loud with the microphone.</p></div>
-        <div class="demo say" role="group" aria-label="Try it: hear a question, then answer" data-step="0">
-          <p class="sq" lang="ar" dir="rtl">كَيْفَ حَالُكِ؟</p>
-          <p class="sen">How are you? <span>(to a woman)</span></p>
-          <div class="sheard">
-            <p class="sprompt">Hear the question, then answer. Your microphone stays off.</p>
-            <p class="sans" lang="ar" dir="rtl" aria-hidden="true">«<span class="hw">أَنَا</span> <span class="hw">بِخَيْرٍ</span>»</p>
-            <p class="sok" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg>I’m well. Well said.</p>
-          </div>
-          <div class="sbtns">
-            <span class="sbtn">
-              <button class="round hear2" type="button" aria-pressed="false" aria-label="Hear Ustādh Adam ask"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-speaker"/></svg><svg class="i-stop" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-stop"/></svg></button>
-              <span aria-hidden="true">Hear Adam</span>
-            </span>
-            <span class="sbtn">
-              <span class="micwrap"><span class="ring" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span><button class="round mic2" type="button" aria-label="Answer in Arabic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mic"/></svg></button></span>
-              <span class="mic2label" aria-hidden="true"><span data-k="0" class="is-on">Answer</span><span data-k="l">Listening</span><span data-k="1">Again</span></span>
-            </span>
-          </div>
-          <audio class="voice" preload="none">
-            <source src="audio/adam-kayfa.m4a" type="audio/mp4">
-            <source src="audio/adam-kayfa.mp3" type="audio/mpeg">
-          </audio>
-          <p class="sr" aria-live="polite" data-live></p>
+        <div class="scene book" data-b="1" role="group" aria-label="Your notebook">
+          <div class="bhead"><p class="btitle">Notebook</p><p class="bcount"><span class="n">3</span> words</p></div>
+          <ul class="blist">
+            <li class="brow fresh"><span class="ben"><b>How are you?</b><small>Just now</small></span><span class="bar" lang="ar" dir="rtl">كَيْفَ حَالُكِ؟</span></li>
+            <li class="brow"><span class="ben"><b>my name</b><small>Yesterday</small></span><span class="bar" lang="ar" dir="rtl">اِسْمِي</span></li>
+            <li class="brow"><span class="ben"><b>Where are you from?</b><small>Yesterday</small></span><span class="bar" lang="ar" dir="rtl">مِنْ أَيْنَ أَنْتَ؟</span></li>
+          </ul>
+          <button class="replay" type="button" aria-label="Play this again" data-magnetic><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-again"/></svg></button>
         </div>
-      </li>
 
-      <li class="feat">
-        <div class="ftext"><h3>A teacher who remembers you</h3><p>Ustādh Adam knows what you got right and what you found hard.</p></div>
-        <div class="demo call" role="group" aria-label="Try it: a call with Ustādh Adam" data-step="0">
-          <div class="chead">
-            <p class="cname">Ustādh Adam</p>
-            <p class="cstate"><span class="cs">Up to 10 minutes a day</span><span class="ct" aria-hidden="true"> · <span class="clock">00:00</span></span></p>
-          </div>
-          <span class="cface"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#adam"/></svg><span class="halo" aria-hidden="true"></span><span class="lring" aria-hidden="true"></span></span>
-          <div class="ccap">
-            <p class="cline idle is-on">Press call to read how he greets you.</p>
-            <p class="cline" aria-hidden="true" data-k="s"><span class="wo"><span class="ari" lang="ar" dir="rtl">السَّلَامُ عَلَيْكُمْ</span>,</span> <span class="wo">Sara.</span> <span class="wo">Last</span> <span class="wo">time</span> <span class="wo">we</span> <span class="wo">did</span> <span class="wo">‘Where</span> <span class="wo">is</span> <span class="wo">the</span> <span class="wo">key?’</span> <span class="wo">together.</span> <span class="wo">Shall</span> <span class="wo">we</span> <span class="wo">talk</span> <span class="wo">about</span> <span class="wo">your</span> <span class="wo">room?</span></p>
-            <p class="cline you" aria-hidden="true" data-k="l"><span class="cq" lang="ar" dir="rtl">«نَعَمْ، غُرْفَتِي صَغِيرَةٌ»</span><span class="cen">Yes, my room is small.</span></p>
-          </div>
-          <div class="cbtns">
-            <button class="pill callb" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg>Call Ustādh Adam</button>
-            <button class="endb" type="button" aria-label="End the call"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg></button>
-          </div>
-          <p class="sr" aria-live="polite" data-live></p>
-        </div>
-      </li>
-
-      <li class="feat">
-        <div class="ftext"><h3>A notebook of your words</h3><p>The words you meet are kept in one place.</p></div>
-        <div class="demo book" role="group" aria-label="Try it: your notebook and a quick revision" data-view="book">
-          <div class="bview bnote">
-            <div class="brev">
-              <p class="bt">Revise today</p>
-              <p class="bcount">3 words need a quick look</p>
-              <p class="bsub">About 2 minutes</p>
-              <button class="pill bstart" type="button">Start revision</button>
-            </div>
-            <p class="bt">Mistakes to fix</p>
-            <ul class="blist">
-              <li><span><b>mother</b><small>Missed twice</small></span><span class="bar" lang="ar" dir="rtl">أُمٌّ</span></li>
-              <li><span><b>doctor</b><small>Missed once</small></span><span class="bar" lang="ar" dir="rtl">طَبِيبٌ</span></li>
-              <li><span><b>big; elder</b><small>Missed once</small></span><span class="bar" lang="ar" dir="rtl">كَبِيرٌ</span></li>
-            </ul>
-          </div>
-          <div class="bview bmatch" aria-hidden="true">
-            <p class="bt">Match each word to its meaning.</p>
-            <div class="mgrid">
-              <div class="mcol">
-                <button class="tile" type="button" data-p="a">mother</button>
-                <button class="tile" type="button" data-p="b">doctor</button>
-                <button class="tile" type="button" data-p="c">big; elder</button>
-              </div>
-              <div class="mcol">
-                <button class="tile ar" type="button" data-p="b" lang="ar">طَبِيبٌ</button>
-                <button class="tile ar" type="button" data-p="c" lang="ar">كَبِيرٌ</button>
-                <button class="tile ar" type="button" data-p="a" lang="ar">أُمٌّ</button>
-              </div>
-            </div>
-            <div class="mdone">
-              <p><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>All three fixed for today.</p>
-              <button class="textb bback" type="button">Back to the notebook</button>
-            </div>
-          </div>
-          <p class="sr" aria-live="polite" data-live></p>
-        </div>
-      </li>
-
-      <li class="feat">
-        <div class="ftext"><h3>Short sittings</h3><p>A few minutes at a time, and you can stop whenever you like.</p></div>
-        <div class="demo path" role="group" aria-label="Try it: step along a chapter" data-at="2">
+        <div class="scene path" data-b="2" role="group" aria-label="Your chapter">
           <svg class="map" viewBox="62 12 206 278" aria-hidden="true">
-            <path class="seg" data-s="0" d="M96 34C120 62 200 62 222 92"/>
-            <path class="seg" data-s="1" d="M222 92C200 126 120 128 104 152"/>
-            <path class="seg" data-s="2" d="M104 152C110 182 190 186 214 212"/>
-            <path class="seg" data-s="3" d="M214 212C200 240 140 250 118 270"/>
-            <g class="stop done" data-i="0" transform="translate(96 34)"><g class="sg"><use class="star" href="#star8"/><path class="chk" d="m-5.5.5 3.8 3.8L5.8-3.4"/></g></g>
-            <g class="stop done" data-i="1" transform="translate(222 92)"><g class="sg"><use class="star" href="#star8"/><path class="chk" d="m-5.5.5 3.8 3.8L5.8-3.4"/></g></g>
-            <g class="stop now" data-i="2" transform="translate(104 152)"><g class="sg"><use class="star" href="#star8"/><path class="chk" d="m-5.5.5 3.8 3.8L5.8-3.4"/></g></g>
-            <g class="stop" data-i="3" transform="translate(214 212)"><g class="sg"><use class="star" href="#star8"/><path class="chk" d="m-5.5.5 3.8 3.8L5.8-3.4"/></g></g>
-            <g class="stop" data-i="4" transform="translate(118 270)"><g class="sg"><use class="star" href="#star8"/><path class="chk" d="m-5.5.5 3.8 3.8L5.8-3.4"/></g></g>
-            <text x="122" y="39" class="done" data-i="0">Tea with your host</text>
-            <text x="196" y="97" text-anchor="end" class="done" data-i="1">Maryam’s page</text>
-            <text x="130" y="157" class="now" data-i="2">A note of thanks</text>
-            <text x="188" y="217" text-anchor="end" data-i="3">Chapter 2 exam</text>
-            <text x="144" y="275" data-i="4">Checkpoint 1</text>
+            <path class="seg" d="M96 34C120 62 200 62 222 92"/>
+            <path class="seg" d="M222 92C200 126 120 128 104 152"/>
+            <path class="seg" d="M104 152C110 182 190 186 214 212"/>
+            <path class="seg" d="M214 212C200 240 140 250 118 270"/>
+            <g class="stop" transform="translate(96 34)"><g class="sg"><use class="star" href="#star8"/><path class="chk" d="m-5.5.5 3.8 3.8L5.8-3.4"/></g></g>
+            <g class="stop" transform="translate(222 92)"><g class="sg"><use class="star" href="#star8"/><path class="chk" d="m-5.5.5 3.8 3.8L5.8-3.4"/></g></g>
+            <g class="stop" transform="translate(104 152)"><g class="sg"><use class="star" href="#star8"/><path class="chk" d="m-5.5.5 3.8 3.8L5.8-3.4"/></g></g>
+            <g class="stop" transform="translate(214 212)"><g class="sg"><use class="star" href="#star8"/><path class="chk" d="m-5.5.5 3.8 3.8L5.8-3.4"/></g></g>
+            <g class="stop" transform="translate(118 270)"><g class="sg"><use class="star" href="#star8"/><path class="chk" d="m-5.5.5 3.8 3.8L5.8-3.4"/></g></g>
+            <text x="122" y="39">Tea with your host</text>
+            <text x="196" y="97" text-anchor="end">Maryam’s page</text>
+            <text x="130" y="157">A note of thanks</text>
+            <text x="188" y="217" text-anchor="end">Chapter 2 exam</text>
+            <text x="144" y="275">Checkpoint 1</text>
           </svg>
-          <div class="pfoot">
-            <p class="pnow"><span class="pt is-on" data-i="2">A note of thanks</span><span class="pt" data-i="3">Chapter 2 exam</span><span class="pt" data-i="4">Checkpoint 1</span><span class="pt" data-i="5">Chapter 2 done</span><small><span class="pm is-on" data-i="2">About 4 minutes</span><span class="pm" data-i="3">About 6 minutes</span><span class="pm" data-i="4">About 5 minutes</span><span class="pm" data-i="5">You can stop here</span></small></p>
-            <button class="pill pgo" type="button"><span class="pl is-on" data-k="go">Carry on</span><span class="pl" data-k="again">Start again</span></button>
-          </div>
-          <p class="sr" aria-live="polite" data-live></p>
+          <p class="pnext"><span class="pn is-on" data-i="2">Next: A note of thanks</span><span class="pn" data-i="3">Next: Chapter 2 exam</span><small>About 5 minutes</small></p>
+          <button class="replay" type="button" aria-label="Play this again" data-magnetic><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-again"/></svg></button>
         </div>
-      </li>
 
-      <li class="feat plain">
-        <div class="ftext"><h3>Free to start</h3><p>You can begin without paying.</p></div>
-      </li>
-    </ul>
+        <p class="sr" aria-live="polite" data-live></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="calls" aria-labelledby="call-h">
+    <h2 id="call-h" class="kinetic">Between lessons, call Zayd.</h2>
+    <div class="call" role="group" aria-label="A call with Zayd, Ustādh Adam’s assistant" data-state="idle">
+      <span class="cface" aria-hidden="true"><span class="cring"></span><span class="cring"></span><svg viewBox="0 0 64 64"><use href="#zayd"/></svg></span>
+      <p class="cname">Zayd</p>
+      <p class="cstate" aria-hidden="true"><span class="cs is-on" data-s="idle">Ustādh Adam’s assistant</span><span class="cs" data-s="ring">Calling</span><span class="cs" data-s="live"><span class="clock">0:00</span></span><span class="cs" data-s="ended">Call ended</span></p>
+      <canvas class="vshape cshape" aria-hidden="true"></canvas>
+      <div class="ccap" aria-hidden="true">
+        <p class="car" lang="ar" dir="rtl"><span class="w">أَهْلًا</span> <span class="w">يَا</span> <span class="w">سَارَةُ</span></p>
+        <p class="cen"><span class="w">Hello</span> <span class="w">Sara,</span> <span class="w">I’m</span> <span class="w">Zayd.</span> <span class="w">What</span> <span class="w">would</span> <span class="w">you</span> <span class="w">like</span> <span class="w">to</span> <span class="w">ask?</span></p>
+      </div>
+      <div class="cbtns">
+        <button class="callb" type="button" data-magnetic><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg><span class="cbl is-on" data-k="call">Call Zayd</span><span class="cbl" data-k="again">Call again</span></button>
+        <button class="endb" type="button" aria-label="End the call" data-magnetic><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg></button>
+      </div>
+      <p class="sr" aria-live="polite" data-live></p>
+    </div>
   </section>
 </main>
 
-<footer class="end">
-  <nav class="follow" id="follow" aria-labelledby="follow-h">
-    <h2 id="follow-h">Follow along for news</h2>
+<footer class="end" id="follow">
+  <p class="end-ar" lang="ar" dir="rtl" aria-hidden="true">حِوَار</p>
+  <h2 class="kinetic">Coming soon to iPhone.</h2>
+  <nav class="follow" aria-label="Follow Hiwār for news">
     <ul>
-        <li><a href="https://www.tiktok.com/@hiwar_ai" rel="noopener">
+        <li><a href="https://www.tiktok.com/@hiwar_ai" rel="noopener" data-magnetic>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
           <span>TikTok</span></a></li>
-        <li><a href="https://instagram.com/hiwar.arabic" rel="noopener">
+        <li><a href="https://instagram.com/hiwar.arabic" rel="noopener" data-magnetic>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>
           <span>Instagram</span></a></li>
-        <li><a href="https://www.youtube.com/@Hiwar.Arabic" rel="noopener">
+        <li><a href="https://www.youtube.com/@Hiwar.Arabic" rel="noopener" data-magnetic>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
           <span>YouTube</span></a></li>
-        <li><a href="https://www.snapchat.com/add/hiwar.arabic" rel="noopener">
+        <li><a href="https://www.snapchat.com/add/hiwar.arabic" rel="noopener" data-magnetic>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.299 4.847l-.003.06c-.012.18-.022.345-.03.51.075.045.203.09.401.09.3-.016.659-.12 1.033-.301.165-.088.344-.104.464-.104.182 0 .359.029.509.09.45.149.734.479.734.838.015.449-.39.839-1.213 1.168-.089.029-.209.075-.344.119-.45.135-1.139.36-1.333.81-.09.224-.061.524.12.868l.015.015c.06.136 1.526 3.475 4.791 4.014.255.044.435.27.42.509 0 .075-.015.149-.045.225-.24.569-1.273.988-3.146 1.271-.059.091-.12.375-.164.57-.029.179-.074.36-.134.553-.076.271-.27.405-.555.405h-.03c-.135 0-.313-.031-.538-.074-.36-.075-.765-.135-1.273-.135-.3 0-.599.015-.913.074-.6.104-1.123.464-1.723.884-.853.599-1.826 1.288-3.294 1.288-.06 0-.119-.015-.18-.015h-.149c-1.468 0-2.427-.675-3.279-1.288-.599-.42-1.107-.779-1.707-.884-.314-.045-.629-.074-.928-.074-.54 0-.958.089-1.272.149-.211.043-.391.074-.54.074-.374 0-.523-.224-.583-.42-.061-.192-.09-.389-.135-.567-.046-.181-.105-.494-.166-.57-1.918-.222-2.95-.642-3.189-1.226-.031-.063-.052-.15-.055-.225-.015-.243.165-.465.42-.509 3.264-.54 4.73-3.879 4.791-4.02l.016-.029c.18-.345.224-.645.119-.869-.195-.434-.884-.658-1.332-.809-.121-.029-.24-.074-.346-.119-1.107-.435-1.257-.93-1.197-1.273.09-.479.674-.793 1.168-.793.146 0 .27.029.383.074.42.194.789.3 1.104.3.234 0 .384-.06.465-.105l-.046-.569c-.098-1.626-.225-3.651.307-4.837C7.392 1.077 10.739.807 11.727.807l.419-.015h.06z"/></svg>
           <span>Snapchat</span></a></li>
     </ul>
   </nav>
-  <p class="end-ar" lang="ar" dir="rtl">حِوَار</p>
-  <p class="end-note">Fonts used under the SIL Open Font Licence. Brand icons from Simple Icons (CC0).</p>
+  <p class="end-note">Follow along for news. <a href="https://github.com/yusall/hiwar-site/blob/main/LICENCES.md" rel="noopener">Credits and licences</a></p>
 </footer>
 </body>
 </html>

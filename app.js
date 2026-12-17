@@ -1,392 +1,691 @@
 (() => {
+  "use strict";
   window.hiwarReady = true;
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  const calm = () => reduce.matches;
-  const $ = (sel, root = document) => root.querySelector(sel);
-  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
-  /* Timers a demo can cancel all at once */
-  function timers() {
-    let ids = [];
-    return {
-      at(ms, fn) { ids.push(setTimeout(fn, ms)); },
-      clear() { ids.forEach(clearTimeout); ids = []; }
-    };
-  }
-
-  /* Run once, when a demo first comes into view */
-  function onView(el, fn, threshold = 0.45) {
-    if (!("IntersectionObserver" in window)) { fn(); return; }
-    const io = new IntersectionObserver(entries => {
-      if (entries.some(e => e.isIntersecting)) { io.disconnect(); fn(); }
-    }, { threshold });
-    io.observe(el);
-  }
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduceMQ = matchMedia("(prefers-reduced-motion: reduce)");
+  const calm = () => reduceMQ.matches;
+  const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const G = window.gsap;
+  const hasG = !!(G && window.ScrollTrigger);
+  if (hasG) G.registerPlugin(ScrollTrigger, ...(window.SplitText ? [SplitText] : []));
 
   const announce = (root, text) => { const l = $("[data-live]", root); if (l) l.textContent = text; };
-  const showOne = (els, key, attr = "k") => els.forEach(e => e.classList.toggle("is-on", e.dataset[attr] === String(key)));
+  const showOne = (els, key, attr = "k") => els.forEach(e => e.classList.toggle("is-on", e.dataset[attr] === key));
+  const now = () => performance.now() / 1000;
+  const frame = () => new Promise(r => requestAnimationFrame(r));
 
-  /* Ustādh Adam's voice. Never plays until pressed, and only one voice plays at a time. */
-  const voices = new Set();
-  function voice(audio, { onStart, onTick, onStop }) {
-    let raf = 0;
-    const loop = () => { onTick && onTick(audio.currentTime); raf = requestAnimationFrame(loop); };
-    const end = () => { cancelAnimationFrame(raf); onStop && onStop(); };
-    audio.addEventListener("playing", () => { cancelAnimationFrame(raf); loop(); onStart && onStart(); });
-    audio.addEventListener("timeupdate", () => onTick && onTick(audio.currentTime));
-    audio.addEventListener("pause", end);
-    audio.addEventListener("ended", end);
-    audio.addEventListener("error", end, true);
-    const v = {
-      play() {
-        voices.forEach(o => o !== v && o.stop());
-        try { audio.currentTime = 0; } catch (e) {}
-        const p = audio.play();
-        if (p && p.catch) p.catch(end);
+  /* One sequence at a time per demo. Starting a new one cancels the old one at its next pause. */
+  const STOP = Symbol("stop");
+  function runner() {
+    let id = 0;
+    return {
+      start(fn) {
+        const my = ++id;
+        const alive = () => my === id;
+        const guard = () => { if (!alive()) throw STOP; };
+        const sleep = ms => new Promise((res, rej) => setTimeout(() => (alive() ? res() : rej(STOP)), ms));
+        return Promise.resolve().then(() => fn({ alive, guard, sleep })).catch(e => { if (e !== STOP) console.error(e); });
       },
-      stop() { if (!audio.paused) audio.pause(); },
-      get busy() { return !audio.paused; }
+      stop() { id++; }
     };
-    voices.add(v);
-    return v;
   }
-  document.addEventListener("visibilitychange", () => { if (document.hidden) voices.forEach(v => v.stop()); });
 
-  /* The lesson turn in the hero */
-  const turn = $(".turn");
-  if (turn) {
-    const t = timers();
-    const lines = $$(".tline", turn);
-    const synced = $$(".wo", lines[0]).map(w => [w, parseFloat(w.dataset.t) || 0]);
-    const hear = $(".hear", turn);
-    const state = $(".tstate-t", turn);
-    const mic = $(".mic", turn);
-    const again = $(".again", turn);
-    const hearT = $(".hear-t", turn);
-    const heard = $$(".hline", turn);
-    const labels = $$(".miclabel span", turn);
-    let step = 0, busy = false;
-    lines.forEach(l => $$(".wo", l).forEach((w, i) => w.style.setProperty("--i", i)));
+  /* Ustādh Adam's real recordings, measured offline as loudness every 20 ms (0 to z).
+     The voice shape follows these when sound is off, and the live analyser when it is on. */
+  const ENV = {
+    ismi: "0000bcjvricbbba8oroonlnpqqqqoqwzxxvrnkifdcbaaa9887888d6422111100000000016cacb9abfyztrqrpopppnjheb7321110000cqvwqdbaabcb6dqqolljijkjkjgd93111100000000001hkjgeeotsroopmmlmlkjjigc7222111ckljmvwvuqpnmrssooooppppqpoonnnoononnkggeeba998764222110000000",
+    kayfa: "0cgwzvuvvuri869ozunkkikkigtwvvvvuskilkih621c9bedb986"
+  };
+  const envAt = (k, t) => {
+    const s = ENV[k], i = Math.max(0, t * 50), a = Math.floor(i);
+    const x = parseInt(s[a] || "0", 36), y = parseInt(s[a + 1] || "0", 36);
+    return (x + (y - x) * (i - a)) / 35;
+  };
 
-    const showLine = k => lines.forEach((l, i) => {
-      l.classList.toggle("is-on", i === k);
-      l.classList.toggle("fresh", i === k && k > 0);
-    });
-
-    const v = voice($("audio", turn), {
-      onStart() { turn.classList.add("speaking"); state.textContent = "Speaking"; lines[0].classList.add("sync"); },
-      onTick(now) { synced.forEach(([w, s]) => w.classList.toggle("said", now >= s - 0.04)); },
-      onStop() {
-        turn.classList.remove("speaking");
-        state.textContent = "Your teacher";
-        lines[0].classList.remove("sync");
-        hear.setAttribute("aria-pressed", "false");
+  /* ---------- Audio: plays only after a tap ---------- */
+  const audio = (() => {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const urls = { ismi: "audio/adam-ismi.mp3", kayfa: "audio/adam-kayfa.mp3" };
+    const raw = {}, bufs = {};
+    let ctx = null, current = null;
+    const fetchRaw = k => (raw[k] = raw[k] || fetch(urls[k]).then(r => (r.ok ? r.arrayBuffer() : Promise.reject(new Error("audio " + r.status)))));
+    function unlock() {
+      if (!AC) return null;
+      if (!ctx) {
+        ctx = new AC();
+        try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+        const b = ctx.createBuffer(1, 1, 22050), s = ctx.createBufferSource();
+        s.buffer = b; s.connect(ctx.destination); s.start(0);
       }
-    });
+      if (ctx.state !== "running") ctx.resume();
+      return ctx;
+    }
+    async function buffer(k) {
+      if (bufs[k]) return bufs[k];
+      const ab = await fetchRaw(k);
+      bufs[k] = await new Promise((res, rej) => ctx.decodeAudioData(ab.slice(0), res, rej));
+      return bufs[k];
+    }
+    function stop() { if (current) current.kill(); current = null; }
+    async function play(k, from = 0, to = null) {
+      stop();
+      const me = { kill() {} };
+      current = me;
+      const c = unlock();
+      if (!c) { // Very old browsers: a plain audio element, no analyser
+        const el = new Audio(urls[k]);
+        el.currentTime = from;
+        me.kill = () => el.pause();
+        await el.play();
+        return { analyser: null, time: () => el.currentTime, ended: new Promise(r => { el.onpause = r; el.onended = r; }) };
+      }
+      const buf = await buffer(k);
+      if (current !== me) return null;
+      const src = c.createBufferSource(), an = c.createAnalyser();
+      an.fftSize = 256; an.smoothingTimeConstant = 0.5;
+      src.buffer = buf; src.connect(an); an.connect(c.destination);
+      const t0 = c.currentTime + 0.04, dur = (to == null ? buf.duration : to) - from;
+      src.start(t0, from, dur);
+      me.kill = () => { try { src.stop(); } catch (e) {} };
+      const ended = new Promise(r => { src.onended = () => { if (current === me) current = null; r(); }; });
+      return { analyser: an, data: new Uint8Array(an.frequencyBinCount), time: () => from + Math.max(0, c.currentTime - t0), ended };
+    }
+    return {
+      play, stop, unlock,
+      get unlocked() { return !!ctx; },
+      warm() { Object.keys(urls).forEach(k => fetchRaw(k).catch(() => {})); }
+    };
+  })();
+  document.addEventListener("visibilitychange", () => { if (document.hidden) audio.stop(); });
 
-    hear.addEventListener("click", () => {
-      if (hear.getAttribute("aria-pressed") === "true") { v.stop(); hear.setAttribute("aria-pressed", "false"); return; }
-      if (busy) return;
-      if (!lines[0].classList.contains("is-on")) showLine(0);
-      hear.setAttribute("aria-pressed", "true");
-      v.play();
-    });
+  /* ---------- Voice shape: rounded bars on a canvas ---------- */
+  const shapes = new Set();
+  let raf = 0;
+  const loop = () => {
+    raf = 0;
+    const t = now();
+    shapes.forEach(s => { if (!s.tick(t)) shapes.delete(s); });
+    if (shapes.size) raf = requestAnimationFrame(loop);
+  };
+  const kick = s => { shapes.add(s); if (!raf) raf = requestAnimationFrame(loop); };
+  const bell = (i, n) => { const c = (n - 1) / 2; return 0.3 + 0.7 * Math.exp(-Math.pow((i - c) / (n * 0.26), 2)); };
 
-    mic.addEventListener("click", () => {
-      if (busy || step >= 2) return;
-      busy = true;
-      v.stop();
-      const k = step + 1;
-      const line = heard.find(h => h.dataset.k === String(k));
-      const words = $$(".hw", line);
-      heard.forEach(h => { h.classList.remove("is-on", "marked"); $$(".hw", h).forEach(w => w.classList.remove("on")); });
-      turn.classList.add("listening");
-      showOne(labels, "l");
-      mic.setAttribute("aria-label", "Listening");
-      announce(turn, "Listening");
-      const gap = calm() ? 0 : 280;
-      t.at(1500, () => {
-        line.classList.add("is-on");
-        words.forEach((w, i) => t.at(i * gap, () => w.classList.add("on")));
-      });
-      const heardAt = 1500 + words.length * gap + 300;
-      t.at(heardAt, () => { turn.classList.remove("listening"); line.classList.add("marked"); });
-      t.at(heardAt + 500, () => {
-        step = k;
-        turn.dataset.step = k;
-        hearT.textContent = "Hear the first line again";
-        showLine(k);
-        announce(turn, "You said " + line.textContent + ". Ustādh Adam: " + lines[k].textContent);
-        if (k === 1) {
-          showOne(labels, "1");
-          mic.setAttribute("aria-label", "Try again in Arabic");
-        } else {
-          showOne(labels, "none");
-          const hadFocus = document.activeElement === mic;
-          turn.classList.add("finished");
-          if (hadFocus) setTimeout(() => again.focus({ preventScroll: true }), 130);
+  function voiceShape(canvas, { color, bars = 41, gap = 0.5, onLevel } = {}) {
+    if (!canvas) return null;
+    const ctx = canvas.getContext("2d");
+    const lv = new Float32Array(bars);
+    let W = 0, H = 0, dpr = 1, source = null, tint = color;
+    function size() {
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      W = canvas.clientWidth; H = canvas.clientHeight;
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      draw();
+    }
+    function draw() {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = tint;
+      const step = W / bars, bw = Math.max(2, Math.min(6, step * (1 - gap)));
+      for (let i = 0; i < bars; i++) {
+        const h = Math.max(bw, lv[i] * H), x = i * step + (step - bw) / 2, y = (H - h) / 2;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(x, y, bw, h, bw / 2); else ctx.rect(x, y, bw, h);
+        ctx.fill();
+      }
+    }
+    const api = {
+      set(fn, c) { source = fn; if (c) tint = c; kick(api); },
+      idle() { source = null; kick(api); },
+      tick(t) {
+        let moving = false, sum = 0;
+        for (let i = 0; i < bars; i++) {
+          let target = source ? source(t, i, bars) : 0;
+          if (calm() && source) target = 0.55 * bell(i, bars);
+          const k = target > lv[i] ? 0.45 : 0.16;
+          lv[i] += (target - lv[i]) * k;
+          sum += lv[i];
+          if (Math.abs(target - lv[i]) > 0.003) moving = true;
         }
-        busy = false;
-      });
-    });
+        draw();
+        if (onLevel) onLevel(source ? sum / bars : 0);
+        if (!source && !moving && tint !== color) tint = color;
+        return moving || (!!source && !calm());
+      }
+    };
+    if ("ResizeObserver" in window) new ResizeObserver(size).observe(canvas); else size();
+    return api;
+  }
+  const envSource = (k, getT) => (t, i, n) => {
+    const d = Math.abs(i - (n - 1) / 2);
+    const flick = 0.82 + 0.18 * Math.sin(t * 23 + i * 1.9);
+    return Math.min(1, envAt(k, getT() - d * 0.014) * bell(i, n) * flick * 1.1);
+  };
+  const liveSource = h => (t, i, n) => {
+    if (i === 0) h.analyser.getByteFrequencyData(h.data);
+    const c = (n - 1) / 2, d = Math.abs(i - c) / c;
+    const bin = Math.min(h.data.length - 1, Math.floor(2 + d * 30));
+    return Math.min(1, (h.data[bin] / 255) * 1.35 * (1 - d * 0.3));
+  };
+  // For lines with no recording: a calm speech-like movement, shown only while words appear.
+  const synthSource = (on = () => true) => (t, i, n) => {
+    if (!on()) return 0.06;
+    const c = (n - 1) / 2, d = Math.abs(i - c) / c;
+    const syll = Math.abs(Math.sin(t * 7.2)) * 0.6 + Math.abs(Math.sin(t * 3.1 + 1)) * 0.4;
+    const ripple = 0.75 + 0.25 * Math.sin(t * 19 - d * 6 + i);
+    return Math.min(1, (0.18 + 0.82 * syll) * ripple * (1 - d * 0.6));
+  };
 
-    again.addEventListener("click", () => {
-      t.clear();
-      v.stop();
-      step = 0; busy = false;
-      hearT.textContent = "Hear Ustādh Adam";
-      turn.dataset.step = 0;
-      turn.classList.remove("finished", "listening");
-      heard.forEach(h => { h.classList.toggle("is-on", h.dataset.k === "0"); h.classList.remove("marked"); $$(".hw", h).forEach(w => w.classList.remove("on")); });
-      showLine(0);
-      showOne(labels, "0");
-      mic.setAttribute("aria-label", "Answer in Arabic");
-      announce(turn, "Back to the start");
-      setTimeout(() => mic.focus({ preventScroll: true }), 170);
+  /* Word timings for lines without a recording */
+  function schedule(words) {
+    let t = 0;
+    const times = words.map(w => {
+      const ar = !!(w.closest('[lang="ar"]') || w.querySelector('[lang="ar"]'));
+      const s = t;
+      t += ar ? 0.62 : 0.14 + w.textContent.trim().length * 0.045;
+      return s;
     });
+    return { times, total: t + 0.2 };
+  }
+  // Light up words in time; resolves when the line is done or the sequence is cancelled.
+  async function follow(words, times, getT, total, ended, ctl) {
+    let done = false;
+    if (ended) ended.then(() => { done = true; });
+    while (ctl.alive()) {
+      const t = getT();
+      words.forEach((w, i) => w.classList.toggle("lit", t >= times[i] - 0.04));
+      if (done || t >= total) break;
+      await frame();
+    }
+    ctl.guard();
   }
 
-  /* 1. Tap a word to see what it means */
-  $$(".words").forEach(d => {
-    let touched = false;
-    const set = (gw, on) => { gw.classList.toggle("open", on); $(".gb", gw).setAttribute("aria-expanded", String(on)); };
-    d.addEventListener("click", e => {
-      const b = e.target.closest(".gb");
-      if (!b) return;
-      touched = true;
-      const gw = b.parentElement;
-      set(gw, !gw.classList.contains("open"));
+  /* ---------- Magnetic, springy controls on fine pointers ---------- */
+  if (hasG && finePointer) {
+    $$("[data-magnetic]").forEach(el => {
+      el.addEventListener("pointermove", e => {
+        if (calm()) return;
+        const r = el.getBoundingClientRect();
+        const pull = Math.min(10, r.width * 0.12);
+        const x = ((e.clientX - r.left) / r.width - 0.5) * 2 * pull;
+        const y = ((e.clientY - r.top) / r.height - 0.5) * 2 * pull * 0.7;
+        G.to(el, { "--mx": x + "px", "--my": y + "px", duration: 0.35, ease: "power3.out", overwrite: "auto" });
+      });
+      el.addEventListener("pointerleave", () => G.to(el, { "--mx": "0px", "--my": "0px", duration: 0.7, ease: "elastic.out(1, 0.45)", overwrite: "auto" }));
     });
-    onView(d, () => setTimeout(() => { if (!touched) set($$(".gw", d)[1], true); }, 600));
-  });
+  }
+  // A demo pressing its own control, so a passive visitor sees what a tap does.
+  const ghostPress = el => { if (hasG && !calm()) G.fromTo(el, { "--s": 1 }, { "--s": 0.9, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out" }); };
 
-  /* 2. Hear the question, then answer it */
-  const sayD = $(".say");
-  if (sayD) {
-    const t = timers();
-    const hear = $(".hear2", sayD);
-    const mic = $(".mic2", sayD);
-    const words = $$(".sheard .hw", sayD);
-    const labels = $$(".mic2label span", sayD);
-    let busy = false;
-    const v = voice($("audio", sayD), {
-      onStart() { sayD.classList.add("speaking"); },
-      onStop() { sayD.classList.remove("speaking"); hear.setAttribute("aria-pressed", "false"); }
+  // Gentle arrival for new elements. Under reduced motion it is a fade only.
+  const arrive = (el, from = {}) => {
+    if (!hasG) return;
+    G.fromTo(el, calm() ? { opacity: 0 } : { opacity: 0, y: 14, scale: 0.96, ...from },
+      { opacity: 1, y: 0, scale: 1, duration: calm() ? 0.3 : 0.55, ease: "power3.out", clearProps: "transform,opacity" });
+  };
+
+  /* ================= Hero: Ustādh Adam speaks, you answer ================= */
+  const talk = $(".talk");
+  let heroStart = () => {};
+  if (talk) {
+    const run = runner();
+    const thread = $(".thread", talk), list = $(".tlist", talk), first = $(".msg.first", talk);
+    const hear = $(".hear", talk), mic = $(".mic", talk), again = $(".again", talk), pulse = $(".pulse", talk);
+    const ring = $(".ring", talk);
+    const states = $$(".st", talk), labels = $$(".ml", talk);
+    const firstWords = $$(".w", first), firstTimes = firstWords.map(w => parseFloat(w.dataset.t) || 0);
+    const CREAM = "#FFFBF3", SOFT = "rgba(255,251,243,.55)";
+    let step = 0, pulseTween = null;
+
+    const shape = voiceShape($(".vshape", talk), {
+      color: CREAM,
+      onLevel(l) { if (ring) { ring.style.opacity = l > 0.02 ? Math.min(0.9, l * 3) : 0; if (!calm()) ring.style.transform = `scale(${1 + l * 0.35})`; } }
     });
+    const setState = s => showOne(states, s, "s");
+    const setLabel = k => {
+      showOne(labels, k);
+      if (pulseTween) { pulseTween.kill(); pulseTween = null; G && G.set(pulse, { opacity: 0, scale: 1 }); }
+      if (k === "turn" && hasG && !calm()) pulseTween = G.fromTo(pulse, { opacity: 0.8, scale: 1 }, { opacity: 0, scale: 1.55, duration: 1.5, ease: "power2.out", repeat: -1 });
+    };
+    const scrollThread = () => {
+      const over = Math.max(0, list.scrollHeight - thread.clientHeight);
+      thread.classList.toggle("over", over > 0);
+      if (hasG) G.to(list, { y: -over, duration: calm() ? 0 : 0.6, ease: "power3.out" });
+      else list.style.transform = `translateY(${-over}px)`;
+    };
+    const add = id => {
+      const node = $("#" + id).content.firstElementChild.cloneNode(true);
+      list.append(node);
+      arrive(node);
+      scrollThread();
+      return node;
+    };
+
+    function reset() {
+      audio.stop();
+      $$(".msg:not(.first)", list).forEach(m => m.remove());
+      if (hasG) G.set(list, { y: 0 });
+      thread.classList.remove("over");
+      first.classList.remove("sync");
+      firstWords.forEach(w => w.classList.remove("lit"));
+      talk.classList.remove("finished", "listening");
+      hear.setAttribute("aria-pressed", "false");
+      shape.idle(); setState("idle"); setLabel("answer");
+      step = 0;
+    }
+
+    async function sayFirst(ctl, withSound) {
+      first.classList.add("sync");
+      firstWords.forEach(w => w.classList.remove("lit"));
+      setState("speak");
+      let h = null;
+      if (withSound) {
+        hear.setAttribute("aria-pressed", "true");
+        try { h = await audio.play("ismi"); } catch (e) { h = null; }
+        ctl.guard();
+      }
+      const t0 = now();
+      const getT = h ? h.time : () => now() - t0;
+      shape.set(h && h.analyser ? liveSource(h) : envSource("ismi", getT), CREAM);
+      await follow(firstWords, firstTimes, getT, 4.95, h && h.ended, ctl);
+      first.classList.remove("sync");
+      hear.setAttribute("aria-pressed", "false");
+      shape.idle(); setState("idle");
+    }
+
+    async function adamSays(ctl, id) {
+      await ctl.sleep(450);
+      const m = add(id);
+      const words = $$(".w", m), { times, total } = schedule(words);
+      m.classList.add("sync");
+      setState("speak");
+      const t0 = now(), getT = () => now() - t0;
+      shape.set(synthSource(() => getT() < total - 0.25), CREAM);
+      await follow(words, times, getT, total, null, ctl);
+      m.classList.remove("sync");
+      shape.idle(); setState("idle");
+    }
+
+    async function answer(ctl, auto) {
+      if (step >= 2) return;
+      audio.stop();
+      first.classList.remove("sync"); firstWords.forEach(w => w.classList.add("lit"));
+      hear.setAttribute("aria-pressed", "false");
+      if (auto) ghostPress(mic);
+      const k = step + 1;
+      talk.classList.add("listening");
+      setState("listen"); setLabel("listen");
+      announce(talk, "Listening");
+      const t0 = now();
+      shape.set(synthSource(() => now() - t0 > 0.35 && now() - t0 < 1.9), SOFT);
+      await ctl.sleep(500);
+      const you = add(k === 1 ? "t-you-1" : "t-you-2");
+      const words = $$(".w", you);
+      words.forEach(w => { w.style.opacity = 0; });
+      for (const w of words) {
+        await ctl.sleep(380);
+        if (hasG) G.fromTo(w, { opacity: 0, y: calm() ? 0 : 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" });
+        else w.style.opacity = 1;
+      }
+      const tick = $(".tick", you);
+      if (tick && hasG) G.fromTo(tick, { scale: calm() ? 1 : 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(2.2)", delay: 0.2 });
+      await ctl.sleep(700);
+      talk.classList.remove("listening");
+      shape.idle(); setState("idle"); setLabel("answer");
+      if (k === 1) you.classList.add("marked");
+      step = k;
+      await adamSays(ctl, k === 1 ? "t-adam-1" : "t-adam-2");
+      if (k === 1) setLabel("turn");
+      else { talk.classList.add("finished"); setLabel("done"); }
+    }
+
+    // The first visit plays the whole exchange, silently, once. Any tap takes over.
+    heroStart = () => run.start(async ctl => {
+      await ctl.sleep(calm() ? 300 : 900);
+      await sayFirst(ctl, false);
+      setLabel("turn");
+      await ctl.sleep(1500);
+      await answer(ctl, true);
+      await ctl.sleep(1600);
+      await answer(ctl, true);
+    });
+
     hear.addEventListener("click", () => {
-      if (hear.getAttribute("aria-pressed") === "true") { v.stop(); hear.setAttribute("aria-pressed", "false"); return; }
-      hear.setAttribute("aria-pressed", "true");
-      v.play();
+      if (hear.getAttribute("aria-pressed") === "true") {
+        run.stop(); audio.stop();
+        first.classList.remove("sync"); firstWords.forEach(w => w.classList.add("lit"));
+        hear.setAttribute("aria-pressed", "false"); shape.idle(); setState("idle"); setLabel("turn");
+        return;
+      }
+      audio.unlock();
+      run.start(async ctl => {
+        reset();
+        await sayFirst(ctl, true);
+        setLabel("turn");
+      });
     });
     mic.addEventListener("click", () => {
-      if (busy) return;
-      busy = true;
-      v.stop();
-      t.clear();
-      sayD.classList.remove("done", "answering");
-      words.forEach(w => w.classList.remove("on"));
-      sayD.classList.add("listening");
-      showOne(labels, "l");
-      mic.setAttribute("aria-label", "Listening");
-      announce(sayD, "Listening");
-      const gap = calm() ? 0 : 300;
-      t.at(1400, () => { sayD.classList.add("answering"); words.forEach((w, i) => t.at(i * gap, () => w.classList.add("on"))); });
-      t.at(1400 + words.length * gap + 350, () => {
-        sayD.classList.remove("listening");
-        sayD.classList.add("done");
-        showOne(labels, "1");
-        mic.setAttribute("aria-label", "Answer again");
-        announce(sayD, "You answered: أنا بخير. I’m well. Well said.");
-        busy = false;
+      const hadFocus = document.activeElement === mic;
+      run.start(async ctl => {
+        await answer(ctl, false);
+        if (step >= 2 && hadFocus) again.focus({ preventScroll: true });
+      });
+    });
+    again.addEventListener("click", () => {
+      const withSound = audio.unlocked;
+      if (withSound) audio.unlock();
+      run.start(async ctl => {
+        reset();
+        mic.focus({ preventScroll: true });
+        await sayFirst(ctl, withSound);
+        setLabel("turn");
       });
     });
   }
 
-  /* 3. A call with Ustādh Adam, who remembers your last lesson */
+  /* ================= Inside a lesson ================= */
+  const lesson = $(".lesson");
+  const scenes = [];
+  if (lesson) {
+    const panel = $(".panel", lesson);
+
+    // Each scene plays one short moment, then rests with a replay button.
+    function scene(el, play, reset) {
+      const run = runner(), replay = $(".replay", el);
+      const s = {
+        el,
+        play() {
+          replay.classList.remove("ready");
+          return run.start(async ctl => {
+            reset();
+            await play(ctl);
+            replay.classList.add("ready");
+          });
+        },
+        stop() { run.stop(); },
+        run
+      };
+      replay.addEventListener("click", () => { s.play(); });
+      scenes.push(s);
+      return s;
+    }
+
+    /* 1. Tap a word to hear it */
+    const wordsEl = $(".scene.words", lesson);
+    if (wordsEl) {
+      const gws = $$(".gw", wordsEl), finger = $(".finger", wordsEl);
+      const shape = voiceShape($(".vshape", wordsEl), { color: "#1B3DA8", bars: 25, gap: 0.45 });
+      const openOnly = gw => gws.forEach(g => g.classList.toggle("open", g === gw));
+      const sayWord = async (ctl, b, withSound) => {
+        const from = parseFloat(b.dataset.from), to = parseFloat(b.dataset.to);
+        let h = null;
+        if (withSound) { try { h = await audio.play("kayfa", from, to); } catch (e) { h = null; } ctl.guard(); }
+        const t0 = now(), getT = h ? h.time : () => from + now() - t0;
+        shape.set(h && h.analyser ? liveSource(h) : envSource("kayfa", getT));
+        while (ctl.alive() && getT() < to) await frame();
+        ctl.guard();
+        shape.idle();
+      };
+      const place = b => {
+        const r = b.getBoundingClientRect(), p = wordsEl.getBoundingClientRect();
+        return { x: r.left - p.left + r.width / 2, y: r.top - p.top + r.height * 0.62 };
+      };
+      const s = scene(wordsEl, async ctl => {
+        await ctl.sleep(500);
+        for (const gw of gws) {
+          const b = $(".gb", gw);
+          if (hasG && !calm()) {
+            const at = place(b);
+            G.set(finger, { x: at.x + 26, y: at.y + 40, opacity: 0, scale: 1.25 });
+            G.to(finger, { x: at.x, y: at.y, opacity: 1, duration: 0.55, ease: "power3.out" });
+            await ctl.sleep(560);
+            G.to(finger, { scale: 0.82, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out" });
+            ghostPress(b);
+          }
+          openOnly(gw);
+          await sayWord(ctl, b, false);
+          await ctl.sleep(900);
+        }
+        if (hasG) G.to(finger, { opacity: 0, duration: 0.3 });
+        await ctl.sleep(400);
+      }, () => { openOnly(null); shape.idle(); if (hasG) G.set(finger, { opacity: 0 }); });
+      wordsEl.addEventListener("click", e => {
+        const b = e.target.closest(".gb");
+        if (!b) return;
+        audio.unlock();
+        s.run.start(async ctl => {
+          if (hasG) G.to(finger, { opacity: 0, duration: 0.2 });
+          openOnly(b.parentElement);
+          announce(panel, b.getAttribute("aria-label").replace(". Hear it", ""));
+          await sayWord(ctl, b, true);
+          $(".replay", wordsEl).classList.add("ready");
+        });
+      });
+      document.addEventListener("keydown", e => { if (e.key === "Escape") openOnly(null); });
+    }
+
+    /* 2. The notebook keeps it */
+    const book = $(".scene.book", lesson);
+    if (book) {
+      const fresh = $(".brow.fresh", book), others = $$(".brow:not(.fresh)", book), n = $(".n", book);
+      scene(book, async ctl => {
+        await ctl.sleep(450);
+        const before = others.map(r => r.getBoundingClientRect().top);
+        fresh.hidden = false;
+        n.textContent = "3";
+        if (hasG) {
+          others.forEach((r, i) => { const dy = before[i] - r.getBoundingClientRect().top; if (dy && !calm()) G.from(r, { y: dy, duration: 0.7, ease: "power3.out" }); });
+          G.fromTo(fresh, calm() ? { opacity: 0 } : { opacity: 0, y: -28, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power3.out" });
+          G.fromTo(fresh, { backgroundColor: "rgba(27,61,168,.12)" }, { backgroundColor: "rgba(27,61,168,0)", duration: 1.6, delay: 0.5, ease: "power1.out" });
+          if (!calm()) G.fromTo(n, { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.45, ease: "power3.out", delay: 0.15 });
+        }
+        await ctl.sleep(1500);
+      }, () => { fresh.hidden = true; n.textContent = "2"; if (hasG) G.set([fresh, ...others, n], { clearProps: "all" }); });
+    }
+
+    /* 3. The chapter path fills in */
+    const path = $(".scene.path", lesson);
+    if (path) {
+      const stops = $$(".stop", path), texts = $$("text", path), next = $$(".pn", path);
+      const segs = $$(".seg", path).map(s => {
+        const on = s.cloneNode();
+        on.setAttribute("class", "segon");
+        s.after(on);
+        const len = on.getTotalLength();
+        on.style.strokeDasharray = len;
+        on.style.strokeDashoffset = len;
+        return { el: on, len };
+      });
+      const mark = at => {
+        stops.forEach((s, i) => { s.classList.toggle("done", i < at); s.classList.toggle("now", i === at); });
+        texts.forEach((t, i) => { t.classList.toggle("done", i < at); t.classList.toggle("now", i === at); });
+        showOne(next, String(Math.max(2, Math.min(3, at))), "i");
+      };
+      const pop = s => { if (hasG && !calm()) G.fromTo($(".sg", s), { scale: 0.6 }, { scale: 1, duration: 0.6, ease: "back.out(2.6)" }); };
+      scene(path, async ctl => {
+        await ctl.sleep(450);
+        for (let i = 0; i < 3; i++) {
+          const sg = segs[i];
+          if (hasG && !calm()) G.to(sg.el, { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" });
+          else sg.el.style.strokeDashoffset = 0;
+          await ctl.sleep(calm() ? 250 : 680);
+          mark(i + 1);
+          pop(stops[i]); pop(stops[i + 1]);
+          await ctl.sleep(260);
+        }
+        await ctl.sleep(500);
+      }, () => {
+        segs.forEach(s => { if (hasG) G.killTweensOf(s.el); s.el.style.strokeDashoffset = s.len; });
+        mark(0);
+      });
+    }
+  }
+
+  /* ================= Call Zayd ================= */
   const call = $(".call");
   if (call) {
-    const t = timers();
-    const status = $(".cs", call);
-    const clock = $(".clock", call);
-    const idle = $(".cline.idle", call);
-    const lines = [$('.cline[data-k="s"]', call), $('.cline[data-k="l"]', call)];
-    const words = $$(".wo", lines[0]);
-    const start = $(".callb", call);
-    const end = $(".endb", call);
-    let secs = 0, tick = 0;
-    const setClock = () => { clock.textContent = "00:" + String(Math.min(secs, 59)).padStart(2, "0"); };
+    const run = runner();
+    const callb = $(".callb", call), endb = $(".endb", call), clock = $(".clock", call);
+    const cstates = $$(".cs", call), btnLabels = $$(".cbl", call), rings = $$(".cring", call);
+    const arWords = $$(".car .w", call), enWords = $$(".cen .w", call);
+    const shape = voiceShape($(".cshape", call), { color: "#FFFBF3", bars: 31 });
+    let timer = 0, ringTl = null;
+    const set = s => { call.dataset.state = s; showOne(cstates, s, "s"); };
+    const stopClock = () => { clearInterval(timer); timer = 0; };
+    const clearRings = () => { if (ringTl) ringTl.kill(); ringTl = null; if (hasG) G.set(rings, { opacity: 0, scale: 1 }); };
+    const hideWords = () => [...arWords, ...enWords].forEach(w => { w.style.opacity = 0; w.style.transform = ""; });
+    const reveal = (w, dur) => {
+      if (hasG) G.fromTo(w, { opacity: 0, y: calm() ? 0 : 8 }, { opacity: 1, y: 0, duration: dur, ease: "power3.out" });
+      else w.style.opacity = 1;
+    };
 
-    function hangUp(refocus) {
-      t.clear();
-      clearInterval(tick);
-      call.classList.remove("live", "speaking", "listening");
-      lines.forEach(l => l.classList.remove("is-on"));
-      idle.classList.add("is-on");
-      words.forEach(w => w.classList.remove("on"));
-      status.textContent = "Up to 10 minutes a day";
+    function end(refocus) {
+      run.stop(); stopClock(); clearRings(); shape.idle();
+      set("ended");
+      showOne(btnLabels, "again");
       announce(call, "Call ended");
-      if (refocus) setTimeout(() => start.focus({ preventScroll: true }), 170);
+      if (refocus) setTimeout(() => callb.focus({ preventScroll: true }), 60);
     }
 
-    start.addEventListener("click", () => {
-      const hadFocus = document.activeElement === start;
-      secs = 0; setClock();
-      call.classList.add("live");
-      idle.classList.remove("is-on");
-      status.textContent = "Calling";
-      announce(call, "Calling Ustādh Adam");
-      if (hadFocus) setTimeout(() => end.focus({ preventScroll: true }), 120);
-      const pace = calm() ? 0 : 190;
-      t.at(900, () => {
-        tick = setInterval(() => { secs++; setClock(); }, 1000);
-        call.classList.add("speaking");
-        status.textContent = "On the call";
-        lines[0].classList.add("is-on");
-        words.forEach((w, i) => t.at(i * pace, () => w.classList.add("on")));
-        announce(call, "Ustādh Adam: " + lines[0].textContent);
-      });
-      const listenAt = 900 + words.length * pace + 1000;
-      t.at(listenAt, () => {
-        call.classList.remove("speaking");
-        call.classList.add("listening");
-        status.textContent = "Your turn";
-      });
-      t.at(listenAt + 1600, () => {
-        lines[0].classList.remove("is-on");
-        lines[1].classList.add("is-on");
-        announce(call, "You: نعم، غرفتي صغيرة. Yes, my room is small.");
-      });
-    });
-    end.addEventListener("click", () => hangUp(true));
-  }
-
-  /* 4. The notebook fills, then a quick revision */
-  const book = $(".book");
-  if (book) {
-    const t = timers();
-    const rows = $$(".blist li", book);
-    const count = $(".bcount", book);
-    const start = $(".bstart", book);
-    const back = $(".bback", book);
-    const tiles = $$(".tile", book);
-    const words = n => n === 1 ? "1 word needs a quick look" : n + " words need a quick look";
-    let sel = null, right = 0, filled = false;
-
-    if (!calm() && "IntersectionObserver" in window) {
-      book.classList.add("filling");
-      count.textContent = words(1);
-      onView(book, () => {
-        if (filled) return;
-        rows.forEach((r, i) => t.at(250 + i * 420, () => { r.classList.add("in"); count.textContent = words(i + 1); }));
-        t.at(250 + rows.length * 420 + 300, () => book.classList.remove("filling"));
-      }, 0.4);
-    }
-
-    start.addEventListener("click", () => {
-      t.clear();
-      filled = true;
-      book.classList.remove("filling", "finished");
-      rows.forEach(r => r.classList.add("in"));
-      tiles.forEach(x => { x.classList.remove("sel", "right", "wrong"); x.removeAttribute("aria-disabled"); });
-      sel = null; right = 0;
-      book.dataset.view = "match";
-      announce(book, "Match each word to its meaning.");
-      setTimeout(() => tiles[0].focus({ preventScroll: true }), 160);
-    });
-
-    $(".mgrid", book).addEventListener("click", e => {
-      const tile = e.target.closest(".tile");
-      if (!tile || tile.classList.contains("right")) return;
-      if (!sel || sel === tile || sel.parentElement === tile.parentElement) {
-        if (sel) sel.classList.remove("sel");
-        sel = sel === tile ? null : tile;
-        if (sel) sel.classList.add("sel");
-        return;
-      }
-      const a = sel; sel = null;
-      a.classList.remove("sel");
-      if (a.dataset.p === tile.dataset.p) {
-        [a, tile].forEach(x => { x.classList.add("right"); x.setAttribute("aria-disabled", "true"); });
-        right++;
-        const en = a.lang === "ar" ? tile : a, ar = a.lang === "ar" ? a : tile;
-        if (right === tiles.length / 2) {
-          book.classList.add("finished");
-          announce(book, "Right. All three fixed for today.");
-          setTimeout(() => back.focus({ preventScroll: true }), 220);
-        } else {
-          announce(book, "Right: " + ar.textContent + " means " + en.textContent + ".");
+    callb.addEventListener("click", () => {
+      const hadFocus = document.activeElement === callb;
+      run.start(async ctl => {
+        stopClock(); hideWords(); shape.idle();
+        set("ring");
+        announce(call, "Calling Zayd");
+        if (hadFocus) endb.focus({ preventScroll: true });
+        if (hasG && !calm()) {
+          ringTl = G.timeline({ repeat: -1 });
+          rings.forEach((r, i) => ringTl.fromTo(r, { opacity: 0.7, scale: 1 }, { opacity: 0, scale: 1.7, duration: 1.4, ease: "power2.out" }, i * 0.45));
         }
-      } else {
-        [a, tile].forEach(x => { x.classList.remove("wrong"); void x.offsetWidth; x.classList.add("wrong"); });
-        setTimeout(() => [a, tile].forEach(x => x.classList.remove("wrong")), 520);
-        announce(book, "Not that pair. Try another.");
-      }
+        await ctl.sleep(2000);
+        clearRings();
+        set("live");
+        let secs = 0; clock.textContent = "0:00";
+        timer = setInterval(() => { secs++; clock.textContent = "0:" + String(secs).padStart(2, "0"); }, 1000);
+        await ctl.sleep(500);
+        let talking = true;
+        shape.set(synthSource(() => talking));
+        announce(call, "Zayd: Ahlan ya Sara. Hello Sara, I’m Zayd. What would you like to ask?");
+        for (const w of arWords) { reveal(w, 0.45); await ctl.sleep(560); }
+        await ctl.sleep(250);
+        for (const w of enWords) { reveal(w, 0.35); await ctl.sleep(150); }
+        talking = false;
+        await ctl.sleep(400);
+        shape.idle();
+        await ctl.sleep(2600);
+        end(document.activeElement === endb);
+      });
     });
+    endb.addEventListener("click", () => end(true));
+  }
 
-    back.addEventListener("click", () => {
-      book.dataset.view = "book";
-      count.textContent = "All fixed for today";
-      $$(".blist small", book).forEach(s => { s.textContent = "Fixed today"; s.classList.add("fixed"); });
-      announce(book, "Back in the notebook. All fixed for today.");
-      setTimeout(() => start.focus({ preventScroll: true }), 160);
+  /* ================= Motion: smooth scroll, kinetic type, pinned lesson ================= */
+  function lessonStacked() {
+    lesson.classList.add("stacked");
+    $$(".beat", lesson).forEach(b => {
+      const sc = $(`.scene[data-b="${b.dataset.b}"]`, lesson);
+      if (sc) sc.prepend($("h2", b));
+    });
+    scenes.forEach(s => {
+      if (!("IntersectionObserver" in window)) { s.play(); return; }
+      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); s.play(); } }, { threshold: 0.5 });
+      io.observe(s.el);
     });
   }
 
-  /* 5. Step along a chapter, one short sitting at a time */
-  const path = $(".path");
-  if (path) {
-    const t = timers();
-    const map = $(".map", path);
-    const stops = $$(".stop", path);
-    const labels = $$("text", path);
-    const segs = $$(".seg", path).map(s => {
-      const on = s.cloneNode();
-      on.setAttribute("class", "segon");
-      s.after(on);
-      return on;
-    });
-    const titles = $$(".pt", path), mins = $$(".pm", path), btn = $(".pgo", path), btnLabels = $$(".pl", path);
-    let at = 2, intro = false;
-
-    function render() {
-      stops.forEach((s, i) => { s.classList.toggle("done", i < at); s.classList.toggle("now", i === at); });
-      labels.forEach((l, i) => { l.classList.toggle("done", i < at); l.classList.toggle("now", i === at); });
-      segs.forEach((s, i) => s.classList.toggle("on", i < at));
-      showOne(titles, Math.max(at, 2), "i");
-      showOne(mins, Math.max(at, 2), "i");
-      showOne(btnLabels, at >= stops.length ? "again" : "go");
-    }
-    function pop(s) {
-      if (calm()) return;
-      s.classList.remove("pop"); void s.getBoundingClientRect(); s.classList.add("pop");
-      setTimeout(() => s.classList.remove("pop"), 500);
+  function setupMotion() {
+    if (!hasG || calm()) {
+      if (lesson) lessonStacked();
+      heroStart();
+      return;
     }
 
-    if (!calm() && "IntersectionObserver" in window) {
-      at = 0; intro = true; render();
-      onView(path, () => {
-        if (!intro) return;
-        [1, 2].forEach((n, i) => t.at(350 + i * 450, () => { pop(stops[n - 1]); at = n; render(); if (n === 2) intro = false; }));
-      }, 0.5);
-    } else render();
+    const lenis = window.Lenis ? new Lenis({ anchors: true, lerp: 0.1 }) : null;
+    if (lenis) {
+      lenis.on("scroll", ScrollTrigger.update);
+      G.ticker.add(t => lenis.raf(t * 1000));
+      G.ticker.lagSmoothing(0);
+    }
+    ScrollTrigger.config({ ignoreMobileResize: true });
 
-    btn.addEventListener("click", () => {
-      t.clear();
-      if (intro) { intro = false; at = 2; }
-      if (at >= stops.length) {
-        at = 2; render();
-        announce(path, "Back at A note of thanks.");
-        return;
-      }
-      const doneName = labels[at].textContent;
-      pop(stops[at]);
-      at++;
-      render();
-      announce(path, at >= stops.length
-        ? doneName + " done. Chapter 2 is done. You can stop here."
-        : doneName + " done. Next: " + labels[at].textContent + ".");
-    });
+    // Headings rise word by word from behind their line. English only: Arabic is never split.
+    const split = (el, vars) => window.SplitText
+      ? SplitText.create(el, { type: "words,lines", mask: "lines", linesClass: "line", autoSplit: true, onSplit: self => vars(self.words) })
+      : null;
+
+    // Hero entrance, then Adam begins
+    const h1 = $(".hero h1");
+    const intro = G.timeline({ defaults: { ease: "expo.out" } });
+    split(h1, words => G.from(words, { yPercent: 110, duration: 1.1, stagger: 0.07, ease: "expo.out", delay: 0.1 }));
+    intro.from(".lead", { opacity: 0, y: 16, duration: 1, clearProps: "transform,opacity" }, 0.45)
+         .from(".talk", { opacity: 0, y: 40, scale: 0.98, duration: 1.2, transformOrigin: "50% 0%", clearProps: "transform,opacity" }, 0.3)
+         .from(".talk .face, .talk .who", { opacity: 0, x: -12, duration: 0.8, stagger: 0.08, clearProps: "transform,opacity" }, 0.6);
+    heroStart();
+
+    // Other headings play as they come into view
+    $$(".calls h2, .end h2").forEach(h => split(h, words => G.from(words, {
+      yPercent: 110, duration: 1, stagger: 0.06, ease: "expo.out",
+      scrollTrigger: { trigger: h, start: "top 85%", once: true }
+    })));
+
+    // The lesson: pinned, one beat per screen of scrolling
+    if (lesson) {
+      lesson.classList.add("pinned");
+      const beats = $$(".beat", lesson), sceneEls = scenes.map(s => s.el), railFill = $(".rail i", lesson);
+      const beatSplits = beats.map(b => split($("h2", b), () => null));
+      const wide = () => matchMedia("(min-width: 64rem)").matches;
+      let active = -1;
+      const go = i => {
+        if (i === active) return;
+        const prev = active;
+        active = i;
+        beats.forEach((b, k) => b.classList.toggle("is-on", k === i));
+        const sp = beatSplits[i];
+        if (sp && sp.words) G.fromTo(sp.words, { yPercent: wide() ? 40 : 110, opacity: wide() ? 0.4 : 1 }, { yPercent: 0, opacity: 1, duration: 0.8, stagger: 0.05, ease: "expo.out", overwrite: true });
+        if (prev >= 0) {
+          scenes[prev].stop();
+          G.to(sceneEls[prev], { opacity: 0, y: i > prev ? -30 : 30, duration: 0.45, ease: "power2.in", onComplete: () => { if (active !== prev) sceneEls[prev].classList.remove("is-on"); } });
+        }
+        sceneEls[i].classList.add("is-on");
+        G.fromTo(sceneEls[i], { opacity: 0, y: prev < 0 ? 0 : (i > prev ? 40 : -40) }, { opacity: 1, y: 0, duration: 0.7, delay: prev < 0 ? 0 : 0.25, ease: "expo.out" });
+        scenes[i].play();
+      };
+      sceneEls.forEach((el, k) => { if (k) { el.classList.remove("is-on"); } });
+      G.from($(".panel", lesson), {
+        opacity: 0, y: 60, scale: 0.97, duration: 1.1, ease: "expo.out",
+        scrollTrigger: { trigger: lesson, start: "top 75%", once: true }
+      });
+      ScrollTrigger.create({
+        trigger: $(".lpin", lesson),
+        start: "top top",
+        end: () => "+=" + window.innerHeight * 2.4,
+        pin: true,
+        anticipatePin: 1,
+        onEnter: () => { if (active < 0) go(0); },
+        onUpdate: self => {
+          const p = self.progress;
+          if (railFill) railFill.style.transform = wide() ? `scaleY(${p})` : `scaleX(${p})`;
+          if (active >= 0 || p > 0) go(Math.min(2, Math.floor(p * 3)));
+        }
+      });
+      // Play the first beat as soon as the lesson is mostly on screen, before the pin starts
+      ScrollTrigger.create({ trigger: lesson, start: "top 55%", once: true, onEnter: () => { if (active < 0) go(0); } });
+    }
+
+    // The call panel settles into place
+    G.from(".call", { opacity: 0, y: 50, scale: 0.97, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: ".calls", start: "top 75%", once: true } });
+
+    // Coming soon: حِوَار arrives as one whole word, then the links
+    G.from(".end-ar", { opacity: 0, yPercent: 25, duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: ".end", start: "top 80%", once: true } });
+    G.from(".follow li", { opacity: 0, y: 20, duration: 0.8, stagger: 0.07, ease: "expo.out", scrollTrigger: { trigger: ".follow", start: "top 92%", once: true } });
+
+    document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
   }
 
-  reduce.addEventListener && reduce.addEventListener("change", () => voices.forEach(v => v.stop()));
+  const fontsReady = document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1200))]) : Promise.resolve();
+  fontsReady.then(setupMotion);
+  window.addEventListener("load", () => setTimeout(() => audio.warm(), 600));
+  reduceMQ.addEventListener && reduceMQ.addEventListener("change", () => location.reload());
 })();
