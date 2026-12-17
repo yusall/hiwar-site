@@ -723,10 +723,13 @@ document.documentElement.classList.add("js");
         beats.forEach((b, k) => b.classList.toggle("is-on", k === i));
         const sp = beatSplits[i];
         if (sp && sp.words) G.fromTo(sp.words, { yPercent: wide() ? 40 : 110, opacity: wide() ? 0.4 : 1 }, { yPercent: 0, opacity: 1, duration: 0.8, stagger: 0.05, ease: "expo.out", overwrite: true });
-        if (prev >= 0) {
-          scenes[prev].stop();
-          G.to(sceneEls[prev], { opacity: 0, y: i > prev ? -30 : 30, duration: 0.45, ease: "power2.in", overwrite: true, onComplete: () => { if (active !== prev) sceneEls[prev].classList.remove("is-on"); } });
-        }
+        // Hide every other scene that is showing, not only the previous one: a page that loads already
+        // scrolled into the lesson jumps straight to a later beat while the first scene is still on
+        sceneEls.forEach((el, k) => {
+          if (k === i || !el.classList.contains("is-on")) return;
+          scenes[k].stop();
+          G.to(el, { opacity: 0, y: i > k ? -30 : 30, duration: prev < 0 ? 0 : 0.45, ease: "power2.in", overwrite: true, onComplete: () => { if (active !== k) el.classList.remove("is-on"); } });
+        });
         sceneEls[i].classList.add("is-on");
         G.fromTo(sceneEls[i], { opacity: 0, y: prev < 0 ? 0 : (i > prev ? 40 : -40) }, { opacity: 1, y: 0, duration: 0.7, delay: prev < 0 ? 0 : 0.25, ease: "expo.out", overwrite: true });
         scenes[i].play();
