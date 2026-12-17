@@ -28,6 +28,7 @@ All clips are `.mp3`, owned by Hiwār.
 - `adam-ismi`, `adam-kayfa`, `adam-kayfa-word`, `adam-haluki`, `adam-nearly`, `adam-ahsanti`: Ustādh Adam, ElevenLabs voice "Omar".
 - `sara-wrong`, `sara-right`: Sara, the learner, ElevenLabs voice "Lucy".
 - `zayd-hello`: Zayd, ElevenLabs voice "Ameen".
+- `silence`: one second of silence made with ffmpeg, owned by Hiwār. It lets iPhones play the voices with the silent switch on.
 
 The ElevenLabs clips were generated (24 kHz mono) on the owner's paid ElevenLabs Creator plan, whose terms allow commercial use without attribution. The voice shapes on the page are drawn from these recordings: live from the Web Audio analyser while they play, and from their loudness measured offline when the sound is off.
 

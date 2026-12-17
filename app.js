@@ -44,11 +44,11 @@ document.documentElement.classList.add("js");
     "adam-ismi": "0000bcjvricbbba8oroonlnpqqqqoqwzxxvrnkifdcbaaa9887888d6422111100000000016cacb9abfyztrqrpopppnjheb7321110000cqvwqdbaabcb6dqqolljijkjkjgd93111100000000001hkjgeeotsroopmmlmlkjjigc7222111ckljmvwvuqpnmrssooooppppqpoonnnoononnkggeeba998764222110000000",
     "adam-kayfa": "0cgwzvuvvuri869ozunkkikkigtwvvvvuskilkih621c9bedb986",
     "adam-kayfa-word": "01dbbvzxxwvurnje8433458ffdb9754300",
-    "adam-haluki": "00336ddeeiknmjvzsrrpppqpolmkifc61111111775532221000000",
+    "adam-haluki": "0boooztprttuqoltxoc22a557ceca753221111100",
     "sara-wrong": "004xsniggefjeivxxxxwrjjjjieltvzxwwurljaehgfb964000",
     "adam-nearly": "00iosuvxzyxwvvuuspkjiiihfc9875433211100000000000000000002aedb9axzwvrstspjc943hrwsdbcccca9qrqlmjfec9632111100000000000000022388sywtrpoppsqqrrrppoooopopooonjhecb977642211110000",
     "sara-right": "00002owqmeeeegfgwzzvttsjedefdjtzyvvqplf8efec978754322100000",
-    "adam-ahsanti": "0001bnuqskljkkffdaaauzyxuvxzyj9bdsvsoidcd9jsqmkkjjhaeedca885532110000000000000000009dftwpooleb9789anwzxrkihhgknlic32298754311100000000",
+    "adam-ahsanti": "00006kpkjiihgd832223nztwupsstp549gtrppld42234kmlgffggg9cb976555522111100000000000007ddb96a7alzrnlla534466646hnsvyungghjhfeb9751114344332211100000000000",
     "zayd-hello": "012htyuromnmnpvspnjjklmlkkhcbca9kkkjjhfcacbca987666666666666566666667cizzytxvvutpjdcdedcoomllmklmijiiffdb77766776669aiossronnkgdcfsvsrqqokhfdcb88a987777777777777777666dqzyvonljlliabfnpysqsqmkki889bfoijjjmnmlifdca8899998876221110000"
   };
   const envAt = (k, t) => {
@@ -64,11 +64,23 @@ document.documentElement.classList.add("js");
     const raw = {}, bufs = {};
     let ctx = null, current = null, resuming = null;
     const fetchRaw = k => (raw[k] = raw[k] || fetch(url(k)).then(r => (r.ok ? r.arrayBuffer() : Promise.reject(new Error("audio " + r.status)))).catch(e => { delete raw[k]; throw e; }));
+    // iPhone: Web Audio is silenced by the ring/silent switch unless the page asks for media playback,
+    // which has to happen before the context is made. Older iPhones also need a media element playing.
+    const setPlayback = () => { try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {} };
+    setPlayback();
+    let keepAlive = null;
+    function wakeMedia() {
+      try {
+        if (!keepAlive) { keepAlive = new Audio("audio/silence.mp3"); keepAlive.loop = true; keepAlive.preload = "auto"; keepAlive.setAttribute("playsinline", ""); }
+        const p = keepAlive.play(); if (p && p.catch) p.catch(() => {});
+      } catch (e) {}
+    }
     function unlock() {
       if (!AC) return null;
+      setPlayback();
+      wakeMedia();
       if (!ctx) {
         ctx = new AC();
-        try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
         const b = ctx.createBuffer(1, 1, 22050), s = ctx.createBufferSource();
         s.buffer = b; s.connect(ctx.destination); s.start(0);
         // Decode whatever has been fetched already, so the first tap does not wait for it
@@ -116,13 +128,14 @@ document.documentElement.classList.add("js");
     }
     return {
       play, stop, unlock,
+      sleep() { if (keepAlive) keepAlive.pause(); },
       // Fetched, decoded and the context running: resolves when a clip can start at once
       async prepare(k) { if (!unlock()) return; await buffer(k); await running(); },
       get unlocked() { return !!ctx; },
       warm(...keys) { keys.forEach(k => fetchRaw(k).catch(() => {})); }
     };
   })();
-  document.addEventListener("visibilitychange", () => { if (document.hidden) { audio.stop(); haltAll(); } });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) { audio.stop(); audio.sleep(); haltAll(); } });
 
   /* ---------- Voice shape: rounded bars on a canvas ---------- */
   const shapes = new Set();
