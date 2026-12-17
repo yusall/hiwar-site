@@ -699,8 +699,15 @@ document.documentElement.classList.add("js");
       scrollTrigger: { trigger: h, start: "top 85%", once: true }
     })));
 
-    // The lesson: pinned, one beat per screen of scrolling
-    if (lesson) {
+    // The lesson. On touch screens it is three plain cards in the normal scroll: a pin that holds and
+    // snaps the page eats taps on iPhone. With a mouse or trackpad it is pinned, one beat per screen.
+    if (lesson && !finePointer) {
+      lessonStacked();
+      $$(".scene", lesson).forEach(el => G.from(el, {
+        opacity: 0, y: 40, duration: 0.9, ease: "expo.out", clearProps: "transform,opacity",
+        scrollTrigger: { trigger: el, start: "top 88%", once: true }
+      }));
+    } else if (lesson) {
       lesson.classList.add("pinned");
       const beats = $$(".beat", lesson), sceneEls = scenes.map(s => s.el), railFill = $(".rail i", lesson);
       const beatSplits = beats.map(b => split($("h2", b), () => null));
@@ -732,7 +739,6 @@ document.documentElement.classList.add("js");
         start: "top top",
         end: () => "+=" + window.innerHeight * 3,
         pin: true,
-        snap: { snapTo: [0, 1 / 6, 3 / 6, 5 / 6, 1], duration: { min: 0.25, max: 0.6 }, delay: 0.12, ease: "power2.inOut" },
         anticipatePin: 1,
         onEnter: () => { if (active < 0) go(0); },
         onUpdate: self => {
