@@ -44,6 +44,7 @@ document.documentElement.classList.add("js");
     "adam-ismi": "0000bcjvricbbba8oroonlnpqqqqoqwzxxvrnkifdcbaaa9887888d6422111100000000016cacb9abfyztrqrpopppnjheb7321110000cqvwqdbaabcb6dqqolljijkjkjgd93111100000000001hkjgeeotsroopmmlmlkjjigc7222111ckljmvwvuqpnmrssooooppppqpoonnnoononnkggeeba998764222110000000",
     "adam-kayfa": "0cgwzvuvvuri869ozunkkikkigtwvvvvuskilkih621c9bedb986",
     "adam-kayfa-word": "01dbbvzxxwvurnje8433458ffdb9754300",
+    "adam-haluki": "00336ddeeiknmjvzsrrpppqpolmkifc61111111775532221000000",
     "sara-wrong": "004xsniggefjeivxxxxwrjjjjieltvzxwwurljaehgfb964000",
     "adam-nearly": "00iosuvxzyxwvvuuspkjiiihfc9875433211100000000000000000002aedb9axzwvrstspjc943hrwsdbcccca9qrqlmjfec9632111100000000000000022388sywtrpoppsqqrrrppoooopopooonjhecb977642211110000",
     "sara-right": "00002owqmeeeegfgwzzvttsjedefdjtzyvvqplf8efec978754322100000",
@@ -757,11 +758,11 @@ document.documentElement.classList.add("js");
   const fontsReady = document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1200))]) : Promise.resolve();
   fontsReady.then(setupMotion).catch(e => { reveal(); console.error(e); });
   // Preload lightly: the hero's clips on the first interaction, the others as their section nears the screen
-  const heroClips = ["adam-ismi", "sara-wrong", "adam-nearly", "sara-right", "adam-ahsanti", "adam-kayfa", "adam-kayfa-word", "zayd-hello"];
+  const heroClips = ["adam-ismi", "sara-wrong", "adam-nearly", "sara-right", "adam-ahsanti", "adam-kayfa", "adam-kayfa-word", "adam-haluki", "zayd-hello"];
   const firstTouch = () => { audio.warm(...heroClips); ["pointerdown", "keydown"].forEach(ev => removeEventListener(ev, firstTouch, true)); };
   ["pointerdown", "keydown"].forEach(ev => addEventListener(ev, firstTouch, true));
   if ("IntersectionObserver" in window) {
-    [[".lesson", ["adam-kayfa", "adam-kayfa-word"]], [".calls", ["zayd-hello"]]].forEach(([sel, keys]) => {
+    [[".lesson", ["adam-kayfa", "adam-kayfa-word", "adam-haluki"]], [".calls", ["zayd-hello"]]].forEach(([sel, keys]) => {
       const el = $(sel); if (!el) return;
       const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); audio.warm(...keys); } }, { rootMargin: "0px 0px 60% 0px" });
       io.observe(el);

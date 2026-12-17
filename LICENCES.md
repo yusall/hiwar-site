@@ -25,7 +25,7 @@ All three files were taken unchanged from the official npm package (`gsap@3.15.1
 
 All clips are `.mp3`, owned by Hiwār.
 
-- `adam-ismi`, `adam-kayfa`, `adam-kayfa-word`, `adam-nearly`, `adam-ahsanti`: Ustādh Adam, ElevenLabs voice "Omar".
+- `adam-ismi`, `adam-kayfa`, `adam-kayfa-word`, `adam-haluki`, `adam-nearly`, `adam-ahsanti`: Ustādh Adam, ElevenLabs voice "Omar".
 - `sara-wrong`, `sara-right`: Sara, the learner, ElevenLabs voice "Lucy".
 - `zayd-hello`: Zayd, ElevenLabs voice "Ameen".
 
