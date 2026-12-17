@@ -614,13 +614,11 @@ document.documentElement.classList.add("js");
       if (refocus) setTimeout(() => callb.focus({ preventScroll: true }), 60);
     }
 
-    let autoCall = false;
     const allWords = [...arWords, ...enWords], wordTimes = allWords.map(w => parseFloat(w.dataset.t) || 0);
     callb.addEventListener("click", () => {
       const hadFocus = document.activeElement === callb;
-      const sound = !autoCall;   // a real tap plays Zayd's voice; the one silent play on scroll does not
-      autoCall = false;
-      if (sound) { claim(); audio.unlock(); }
+      const sound = true;   // the call only ever starts from a tap, always with Zayd's voice
+      claim(); audio.unlock();
       const ready = sound ? audio.prepare("zayd-hello").catch(() => {}) : null;
       run.start(async ctl => {
         stopClock(); hideWords(); shape.idle();
@@ -653,16 +651,6 @@ document.documentElement.classList.add("js");
       });
     });
     endb.addEventListener("click", () => end(true));
-    // The first time the card comes into view it plays the call once by itself, silently. A tap on Call plays it with sound.
-    if ("IntersectionObserver" in window) {
-      const io = new IntersectionObserver(es => {
-        if (!es.some(e => e.isIntersecting)) return;
-        io.disconnect();
-        if (call.dataset.state !== "idle") return;
-        setTimeout(() => { if (call.dataset.state === "idle") { ghostPress(callb); autoCall = true; callb.click(); } }, 500);
-      }, { rootMargin: "0px 0px -30% 0px", threshold: 0.35 });
-      io.observe(call);
-    }
   }
 
   /* ================= Motion: smooth scroll, kinetic type, pinned lesson ================= */
