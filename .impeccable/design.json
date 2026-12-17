@@ -1,0 +1,447 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T01:58:45+00:00",
+  "title": "Design System: Hiwār",
+  "extensions": {
+    "colorMeta": {
+      "lapis": {
+        "role": "primary",
+        "displayName": "Lapis",
+        "canonical": "oklch(41.1% 0.176 265.3)",
+        "tonalRamp": [
+          "#01042F",
+          "#0A1D5A",
+          "#1E3A8A",
+          "#3358BC",
+          "#527CE3",
+          "#7BA2FB",
+          "#A6C8FF",
+          "#D3EEFF"
+        ]
+      },
+      "lapis-deep": {
+        "role": "primary",
+        "displayName": "Deep Lapis",
+        "canonical": "oklch(35.1% 0.133 264.5)",
+        "tonalRamp": [
+          "#010726",
+          "#10224E",
+          "#253E79",
+          "#3D5DA7",
+          "#5D80CC",
+          "#84A4E7",
+          "#AEC9FF",
+          "#D9EFFF"
+        ]
+      },
+      "lapis-hover": {
+        "role": "primary",
+        "displayName": "Lapis Hover",
+        "canonical": "oklch(44.9% 0.179 265.8)",
+        "tonalRamp": [
+          "#01032F",
+          "#0A1D5B",
+          "#1E398B",
+          "#3458BE",
+          "#537BE5",
+          "#7BA1FD",
+          "#A6C8FF",
+          "#D3EEFF"
+        ]
+      },
+      "lapis-rule": {
+        "role": "primary",
+        "displayName": "Lapis Rule",
+        "canonical": "oklch(49.8% 0.163 267.3)",
+        "tonalRamp": [
+          "#02052C",
+          "#0F1E56",
+          "#243B85",
+          "#3B59B6",
+          "#5A7CDC",
+          "#82A1F5",
+          "#ABC7FF",
+          "#D7EEFF"
+        ]
+      },
+      "reply-tint": {
+        "role": "primary",
+        "displayName": "Reply Tint",
+        "canonical": "oklch(92.2% 0.031 268.0)",
+        "tonalRamp": [
+          "#080B12",
+          "#21252F",
+          "#3C424F",
+          "#5A6172",
+          "#7B8294",
+          "#9EA5B5",
+          "#C3C9D7",
+          "#EAEEF9"
+        ]
+      },
+      "on-lapis-soft": {
+        "role": "primary",
+        "displayName": "Soft On Lapis",
+        "canonical": "oklch(87.7% 0.048 268.4)",
+        "tonalRamp": [
+          "#070B15",
+          "#1F2534",
+          "#394156",
+          "#56617B",
+          "#77829E",
+          "#9BA5BD",
+          "#C1C9DE",
+          "#E8EEFF"
+        ]
+      },
+      "saffron": {
+        "role": "secondary",
+        "displayName": "Saffron",
+        "canonical": "oklch(76.4% 0.142 72.2)",
+        "tonalRamp": [
+          "#1B0400",
+          "#3E1A00",
+          "#643500",
+          "#8D5100",
+          "#B27300",
+          "#D09951",
+          "#EEC087",
+          "#FFE8BC"
+        ]
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Cream",
+        "canonical": "oklch(98.9% 0.011 84.6)",
+        "tonalRamp": [
+          "#0C0B09",
+          "#272521",
+          "#44423D",
+          "#64615B",
+          "#85827B",
+          "#A8A59F",
+          "#CBC9C4",
+          "#F0EEEA"
+        ]
+      },
+      "cream-raised": {
+        "role": "neutral",
+        "displayName": "Raised Cream",
+        "canonical": "oklch(95.1% 0.020 84.6)",
+        "tonalRamp": [
+          "#0D0B07",
+          "#28251E",
+          "#464139",
+          "#666155",
+          "#878276",
+          "#AAA49A",
+          "#CDC9C0",
+          "#F1EEE7"
+        ]
+      },
+      "paper-rule": {
+        "role": "neutral",
+        "displayName": "Paper Rule",
+        "canonical": "oklch(90.6% 0.023 84.6)",
+        "tonalRamp": [
+          "#0D0B06",
+          "#28251D",
+          "#464137",
+          "#676054",
+          "#888274",
+          "#AAA499",
+          "#CEC9BF",
+          "#F2EEE6"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(19.3% 0.017 273.8)",
+        "tonalRamp": [
+          "#0A0B0F",
+          "#23252A",
+          "#404249",
+          "#5E616A",
+          "#7F828C",
+          "#A2A5AD",
+          "#C7C9D0",
+          "#EDEEF4"
+        ]
+      },
+      "muted-ink": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "oklch(43.5% 0.034 273.9)",
+        "tonalRamp": [
+          "#090B12",
+          "#222430",
+          "#3D4150",
+          "#5B6073",
+          "#7C8196",
+          "#A0A4B6",
+          "#C4C8D8",
+          "#EBEEFA"
+        ]
+      },
+      "typing-dot": {
+        "role": "neutral",
+        "displayName": "Typing Dot",
+        "canonical": "oklch(60.6% 0.037 272.4)",
+        "tonalRamp": [
+          "#090B13",
+          "#212431",
+          "#3C4152",
+          "#5A6075",
+          "#7B8198",
+          "#9EA4B8",
+          "#C4C9D9",
+          "#EAEEFB"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The single hero headline."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings on cream."
+      },
+      "headline-small": {
+        "displayName": "Headline small",
+        "purpose": "The heading inside the closing lapis band."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Point titles and the teacher's name."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "Hiwār in lapis, top left."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The one sentence under the hero headline."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraphs and descriptions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Status pill, word gloss, follow links. Sentence case."
+      },
+      "arabic": {
+        "displayName": "Arabic",
+        "purpose": "Every Arabic line in a chat bubble, fully vowelled. 2.375rem on desktop."
+      },
+      "arabic-display": {
+        "displayName": "Arabic display",
+        "purpose": "The closing حِوَار in the lapis band."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(.23,1,.32,1)",
+        "purpose": "The one curve for every movement."
+      },
+      {
+        "name": "colour-change",
+        "value": "150ms ease",
+        "purpose": "Background, underline and colour state changes."
+      },
+      {
+        "name": "press",
+        "value": "120ms; scale .97 (pills), .94 (circles)",
+        "purpose": "Press feedback on follow links and replay."
+      },
+      {
+        "name": "typing-in",
+        "value": "opacity 150ms ease-out, transform 220ms ease-out from scale .96",
+        "purpose": "Typing dots appear in the teacher's bubble shape."
+      },
+      {
+        "name": "typing-blink",
+        "value": "1s ease-in-out infinite, stagger .15s, opacity .35 to 1",
+        "purpose": "The three typing dots."
+      },
+      {
+        "name": "bubble-in",
+        "value": "opacity 200ms ease-out, transform 280ms ease-out from translateY(.5rem) scale(.97)",
+        "purpose": "A bubble rises from its speaker's corner."
+      },
+      {
+        "name": "reply-pause",
+        "value": "450ms",
+        "purpose": "Pause before your reply appears."
+      },
+      {
+        "name": "gloss-in",
+        "value": "opacity 120ms ease-out, transform 160ms ease-out from scale .96",
+        "purpose": "The word meaning appears above the word."
+      },
+      {
+        "name": "scroll-reveal",
+        "value": "view timeline, rise 1.25rem, hairline scaleX from 0",
+        "purpose": "Point rows and their rules, where supported."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "none",
+        "purpose": "All motion off; content shown complete; replay hidden."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "desktop",
+        "value": "64rem"
+      },
+      {
+        "name": "content-max",
+        "value": "74rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Follow Link",
+      "kind": "button",
+      "refersTo": "follow-link",
+      "description": "The primary action: a cream pill on lapis linking to a social channel.",
+      "html": "<div class=\"ds-band\"><a class=\"ds-follow\" href=\"#\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z\"/></svg><span>YouTube</span></a></div>",
+      "css": ".ds-band{background:#1B3DA8;padding:24px} .ds-follow{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:3.25rem;min-width:11rem;padding:.75rem 1rem;border-radius:999px;background:#FFFBF3;color:#1B3DA8;font:600 1rem/1.2 \"Host Grotesk\",system-ui,sans-serif;text-decoration:none;transition:transform 120ms cubic-bezier(.23,1,.32,1),background-color 150ms ease} .ds-follow svg{width:1.25rem;height:1.25rem} .ds-follow:hover{background:#DCE5FB} .ds-follow:active{transform:scale(.97);background:#DCE5FB} .ds-follow:focus-visible{outline:3px solid #FFFBF3;outline-offset:3px}"
+    },
+    {
+      "name": "Replay Button",
+      "kind": "button",
+      "refersTo": "replay-button",
+      "description": "Circular control on the lapis stage that plays the conversation again.",
+      "html": "<div class=\"ds-band\"><button class=\"ds-replay\" type=\"button\" aria-label=\"Play again\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v3.9h3.9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button></div>",
+      "css": ".ds-band{background:#1B3DA8;padding:24px} .ds-replay{display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:50%;border:1px solid #3A59BE;background:transparent;color:#FFFBF3;cursor:pointer;transition:transform 120ms cubic-bezier(.23,1,.32,1),background-color 150ms ease} .ds-replay svg{width:1.25rem;height:1.25rem} .ds-replay:hover{background:#2548B6} .ds-replay:active{transform:scale(.94)} .ds-replay:focus-visible{outline:3px solid #FFFBF3;outline-offset:3px}"
+    },
+    {
+      "name": "Jump Link",
+      "kind": "button",
+      "refersTo": "jump-link",
+      "description": "Tertiary text link on cream with a soft underline and a down arrow.",
+      "html": "<a class=\"ds-jump\" href=\"#\">Follow along<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M6 13l6 6 6-6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>",
+      "css": ".ds-jump{display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem;font:600 1.0625rem/1.55 \"Host Grotesk\",system-ui,sans-serif;color:#1B3DA8;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.3em;text-decoration-color:rgba(27,61,168,.35);transition:text-decoration-color 150ms ease} .ds-jump svg{width:1.1rem;height:1.1rem;transition:transform 160ms cubic-bezier(.23,1,.32,1)} .ds-jump:hover{text-decoration-color:currentColor} .ds-jump:active svg{transform:translateY(2px)} .ds-jump:focus-visible{outline:3px solid #1B3DA8;outline-offset:3px;border-radius:.25rem}"
+    },
+    {
+      "name": "Status Pill",
+      "kind": "chip",
+      "refersTo": "status-pill",
+      "description": "States the release status beside the wordmark, with the one saffron dot.",
+      "html": "<p class=\"ds-status\"><span class=\"ds-dot\"></span>Coming soon to iPhone</p>",
+      "css": ".ds-status{display:inline-flex;align-items:center;gap:.55rem;margin:0;padding:.5rem .875rem;border:1px solid #E7DFCF;border-radius:999px;background:#F5EEE0;font:600 .875rem/1.2 \"Host Grotesk\",system-ui,sans-serif;color:#12141C} .ds-dot{width:.5rem;height:.5rem;border-radius:50%;background:#E9A23B}"
+    },
+    {
+      "name": "Top Row",
+      "kind": "nav",
+      "refersTo": "top-row",
+      "description": "Wordmark left, status pill right; no menu.",
+      "html": "<header class=\"ds-top\"><p class=\"ds-mark\">Hiwār</p><p class=\"ds-status\"><span class=\"ds-dot\"></span>Coming soon to iPhone</p></header>",
+      "css": ".ds-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.25rem;background:#FFFBF3} .ds-mark{margin:0;font:700 1.375rem/1 \"Host Grotesk\",system-ui,sans-serif;letter-spacing:-.02em;color:#1B3DA8} .ds-status{display:inline-flex;align-items:center;gap:.55rem;margin:0;padding:.5rem .875rem;border:1px solid #E7DFCF;border-radius:999px;background:#F5EEE0;font:600 .875rem/1.2 \"Host Grotesk\",system-ui,sans-serif;color:#12141C} .ds-dot{width:.5rem;height:.5rem;border-radius:50%;background:#E9A23B}"
+    },
+    {
+      "name": "Chat Bubbles",
+      "kind": "custom",
+      "refersTo": "bubble-teacher",
+      "description": "Signature: teacher bubble in cream and your reply in tint, each with one squared corner on the speaker's side, Arabic above English.",
+      "html": "<div class=\"ds-stage\"><div class=\"ds-msg\"><div class=\"ds-bubble\"><p class=\"ds-ar\" lang=\"ar\" dir=\"rtl\">مِنْ أَيْنَ أَنْتَ؟</p><p class=\"ds-en\">Where are you from?</p></div></div><div class=\"ds-msg ds-you\"><div class=\"ds-bubble\"><p class=\"ds-ar\" lang=\"ar\" dir=\"rtl\">أَنَا مِنْ لَنْدَنَ</p><p class=\"ds-en\">I’m from London.</p></div></div></div>",
+      "css": ".ds-stage{display:grid;gap:.75rem;background:#1B3DA8;padding:24px} .ds-msg{display:flex} .ds-you{justify-content:flex-end} .ds-bubble{max-width:88%;padding:.625rem 1.125rem .8125rem;border-radius:1.375rem 1.375rem 1.375rem .375rem;background:#FFFBF3;color:#12141C} .ds-you .ds-bubble{background:#DCE5FB;border-radius:1.375rem 1.375rem .375rem 1.375rem} .ds-ar{margin:0;font:400 1.875rem/1.55 \"Scheherazade New\",\"Geeza Pro\",\"Noto Naskh Arabic\",serif;text-align:right} .ds-en{margin:.3125rem 0 0;font:400 .9375rem/1.35 \"Host Grotesk\",system-ui,sans-serif;color:#4B5064} .ds-you .ds-en{text-align:right}"
+    },
+    {
+      "name": "Tappable Arabic Word",
+      "kind": "custom",
+      "refersTo": "word-gloss",
+      "description": "Signature: an Arabic word with a dotted underline; tapping shows its meaning in an ink gloss above.",
+      "html": "<div class=\"ds-bubble\"><p class=\"ds-ar\" lang=\"ar\" dir=\"rtl\"><span class=\"ds-wd ds-open\"><button class=\"ds-w\" type=\"button\" aria-expanded=\"true\">مَرْحَبًا</button><span class=\"ds-gloss\" role=\"tooltip\">hello</span></span> <span class=\"ds-wd\"><button class=\"ds-w\" type=\"button\" aria-expanded=\"false\">آدَمُ</button><span class=\"ds-gloss\" role=\"tooltip\">Adam</span></span></p></div>",
+      "css": ".ds-bubble{display:inline-block;margin-top:2.5rem;padding:.625rem 1.125rem .8125rem;border-radius:1.375rem 1.375rem 1.375rem .375rem;background:#FFFBF3;color:#12141C;border:1px solid #E7DFCF} .ds-ar{margin:0;font:400 1.875rem/1.55 \"Scheherazade New\",\"Geeza Pro\",serif} .ds-wd{position:relative;display:inline-block} .ds-w{appearance:none;background:none;border:0;margin:0;padding:0 .1em;min-width:2.5rem;border-radius:.375rem;cursor:pointer;font:inherit;line-height:inherit;color:inherit;text-decoration:underline dotted 1.5px;text-decoration-color:rgba(27,61,168,.45);text-underline-offset:.32em;transition:background-color 150ms ease,color 150ms ease} .ds-w:hover{background:rgba(27,61,168,.08)} .ds-w[aria-expanded=\"true\"]{background:rgba(27,61,168,.12);color:#1B3DA8;text-decoration-color:transparent} .ds-w:focus-visible{outline:2px solid #1B3DA8;outline-offset:1px} .ds-gloss{position:absolute;left:50%;bottom:calc(100% - .25rem);padding:.45rem .7rem .5rem;border-radius:.625rem;background:#12141C;color:#FFFBF3;font:600 .875rem/1 \"Host Grotesk\",system-ui,sans-serif;white-space:nowrap;direction:ltr;pointer-events:none;opacity:0;transform:translate(-50%,.25rem) scale(.96);transition:opacity 120ms ease-out,transform 160ms cubic-bezier(.23,1,.32,1)} .ds-gloss::after{content:\"\";position:absolute;left:50%;top:100%;width:.5rem;height:.5rem;background:inherit;transform:translate(-50%,-50%) rotate(45deg);border-radius:1px} .ds-open .ds-gloss{opacity:1;transform:translate(-50%,0) scale(1)}"
+    },
+    {
+      "name": "Point Row",
+      "kind": "custom",
+      "refersTo": "point-row",
+      "description": "An open list row divided by a hairline: title, then a plain description. Not a card.",
+      "html": "<ul class=\"ds-points\"><li><h3>Conversation lessons</h3><p>Every lesson is a short talk you listen to, then join.</p></li><li><h3>Free to start</h3><p>You can begin without paying.</p></li></ul>",
+      "css": ".ds-points{list-style:none;margin:0;padding:0;background:#FFFBF3;color:#12141C} .ds-points li{padding:1.375rem 0 1.5rem;border-top:1px solid #E7DFCF} .ds-points li:last-child{border-bottom:1px solid #E7DFCF} .ds-points h3{margin:0;font:600 1.3125rem/1.25 \"Host Grotesk\",system-ui,sans-serif;letter-spacing:-.015em} .ds-points p{margin:.375rem 0 0;font:400 1.0625rem/1.55 \"Host Grotesk\",system-ui,sans-serif;color:#4B5064;max-width:34rem}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Lapis and Paper",
+    "overview": "Hiwār is drawn after the blue and cream of Iznik tiles and illuminated manuscripts, rendered as flat modern fields. A warm cream ground carries the reading, and solid lapis fields own whole regions of the page: the conversation stage and the closing band. Nothing in between is boxed. The page is a conversation first, so the chat bubble is the system's core shape and Arabic is set large, fully vowelled, and given room.\n\nDensity is calm and low. One idea per section, generous vertical rhythm, a single column on phones and a two column split on desktop where words sit left and the lapis stage runs to the right edge. Depth comes from colour fields and hairline rules, never from shadow. Motion is small and conversational: typing dots, then a bubble rising from its speaker's corner.\n\nThe owner's banned list is binding on every surface: no decorative gradients, glows or glassmorphism; no pastel icon tiles; no cards inside cards; no small spaced capital labels above headings; no repeated information; no emoji; no hype words; no \"AI\" label; no exclamation marks in labels; no em or en dashes in any copy.",
+    "keyCharacteristics": [
+      "Cream ground, lapis fields that own whole regions, one saffron dot.",
+      "Chat bubbles with one squared corner on the speaker's side.",
+      "Host Grotesk, tight and bold for headlines; Scheherazade New for all Arabic, always with full harakat.",
+      "Flat. Hairline rules and colour fields instead of shadows.",
+      "Pill shapes for links and status; circles for avatar and replay."
+    ],
+    "rules": [
+      {
+        "name": "The Field Rule",
+        "body": "Lapis is a region, not a decoration. It fills whole bands that run to the viewport edge; it does not appear as small boxes, badges or tiles on cream.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Saffron Rule",
+        "body": "Saffron appears once per view, as a small dot or as text selection inside lapis. Its rarity is the point.",
+        "section": "colors"
+      },
+      {
+        "name": "The Flat Colour Rule",
+        "body": "Every fill is a single flat colour. Transparent tints of lapis (12% and 8% alpha) are allowed only as state washes on tappable Arabic words.",
+        "section": "colors"
+      },
+      {
+        "name": "The Harakat Rule",
+        "body": "Arabic is always set in Scheherazade New with full harakat, never in the Latin face and never unvowelled.",
+        "section": "typography"
+      },
+      {
+        "name": "The Arabic Leads Rule",
+        "body": "Where Arabic and English sit together, Arabic is the larger line and comes first; the English sits beneath in muted ink at 0.9375rem (1rem on desktop).",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "All labels are sentence case at normal tracking. No uppercase spaced labels anywhere.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Shadow Rule",
+        "body": "Surfaces never cast shadows. If something needs to separate, change its fill or draw a hairline.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Speaker's Corner Rule",
+        "body": "Every bubble has exactly one squared corner, at the bottom on its speaker's side. Bubbles grow from that corner when they appear.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** let lapis fill whole regions that run to the viewport edge.",
+      "**Do** set every Arabic word in Scheherazade New with full harakat, larger than the English beside it.",
+      "**Do** give every bubble one squared corner (6px) on its speaker's side and grow it from there.",
+      "**Do** separate with 1px hairlines (#E7DFCF on cream, #3A59BE on lapis) instead of shadows or boxes.",
+      "**Do** keep tap targets at least 44px and every press response under 160ms.",
+      "**Do** keep all motion off under reduced motion, with content fully shown.",
+      "**Do** meet WCAG AA contrast for all text, including soft text on lapis."
+    ],
+    "donts": [
+      "**Don't** use decorative gradients, glows or glassmorphism.",
+      "**Don't** add box shadows to any surface.",
+      "**Don't** use pastel icon tiles, or cards inside cards.",
+      "**Don't** put small spaced capital labels above headings.",
+      "**Don't** repeat the same information on one view.",
+      "**Don't** use emoji, hype words, an \"AI\" label, or exclamation marks in labels.",
+      "**Don't** use em or en dashes in any copy.",
+      "**Don't** use saffron as a fill, a button or a second accent."
+    ]
+  }
+}
