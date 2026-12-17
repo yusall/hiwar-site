@@ -256,6 +256,7 @@ document.documentElement.classList.add("js");
     const setState = s => showOne(states, s, "s");
     const setLabel = k => {
       showOne(labels, k);
+      if (k === "listen") mic.setAttribute("aria-label", "Listening"); else if (k !== "done") mic.setAttribute("aria-label", "Answer in Arabic");
       if (pulseTween) { pulseTween.kill(); pulseTween = null; G && G.set(pulse, { opacity: 0, scale: 1 }); }
       if (k === "turn" && hasG && !calm()) pulseTween = G.fromTo(pulse, { opacity: 0.8, scale: 1 }, { opacity: 0, scale: 1.55, duration: 1.5, ease: "power2.out", repeat: -1 });
     };
@@ -425,20 +426,21 @@ document.documentElement.classList.add("js");
       const run = runner(), replay = $(".replay", el);
       const s = {
         el,
-        play() {
+        play(sound = false) {
           replay.classList.remove("ready");
           return run.start(async ctl => {
+            ctl.sound = sound;
             reset();
             await play(ctl);
             replay.classList.add("ready");
           });
         },
-        stop() { run.stop(); },
+        stop() { run.stop(); audio.stop(); },
         // Halted by another demo: back to the calm resting state, replay ready
         halt() { run.stop(); reset(); replay.classList.add("ready"); },
         run
       };
-      replay.addEventListener("click", () => { s.play(); });
+      replay.addEventListener("click", () => { claim(); audio.stop(); audio.unlock(); s.play(true); });
       scenes.push(s);
       return s;
     }
@@ -477,7 +479,7 @@ document.documentElement.classList.add("js");
             ghostPress(b);
           }
           openOnly(gw);
-          await sayWord(ctl, b, false);
+          await sayWord(ctl, b, !!ctl.sound);
           await ctl.sleep(900);
         }
         if (hasG) G.to(finger, { opacity: 0, duration: 0.3 });
@@ -560,7 +562,6 @@ document.documentElement.classList.add("js");
           await ctl.sleep(220);
         }
         await ctl.sleep(450);
-        mark(stops.length);
         pop(stops[stops.length - 1]);
         chapter(3, true);
         announce(panel, "Chapter 2 done. Next, chapter 3: the house.");
@@ -669,7 +670,7 @@ document.documentElement.classList.add("js");
   const reveal = () => document.documentElement.classList.add("go");
 
   function setupMotion() {
-    if (!hasG || calm() || innerHeight < 560) {
+    if (!hasG || calm() || innerHeight < 640) {
       if (lesson) lessonStacked();
       reveal();
       heroStart();

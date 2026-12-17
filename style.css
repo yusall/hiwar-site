@@ -222,7 +222,7 @@ h1{font:700 clamp(2.875rem,1.5rem + 5.6vw,6rem)/.94 var(--text);letter-spacing:-
 .follow svg{width:1.25rem;height:1.25rem;flex:none}
 @media (hover:hover){.follow a:hover{background:var(--tint)}}
 .end-note{margin-top:1rem;padding-top:1.25rem;border-top:1px solid var(--blue-line);font-size:.9375rem;color:var(--on-blue-soft)}
-.end-note a{color:var(--cream);text-underline-offset:.25em;text-decoration-thickness:1px}
+.end-note a{display:inline-block;padding:.75rem .25rem;margin:-.75rem -.25rem;color:var(--cream);text-underline-offset:.25em;text-decoration-thickness:1px}
 
 /* Wider screens */
 @media (min-width:48rem){
