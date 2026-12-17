@@ -197,7 +197,7 @@ Fluid edge max(1.25rem, (100% minus 76rem) / 2) with safe-area insets. Phones: o
 
 ## Motion
 
-Everything animates transform and opacity only, plus a canvas voice shape and the path's stroke offset. GSAP 3.15 drives sequences, ScrollTrigger drives the pin and scroll entrances, SplitText splits English headings, Lenis smooths wheel scrolling (touch scrolling stays native).
+Everything animates transform and opacity only, plus a canvas voice shape and the path's stroke offset. GSAP 3.15 drives sequences, ScrollTrigger drives the pin and scroll entrances, SplitText splits English headings. Scrolling is always the browser's own, so it runs at the screen's full refresh rate.
 
 **Easings.**
 - `expo.out` for entrances and heading words (the page's signature: fast start, long soft landing).
@@ -219,7 +219,7 @@ Everything animates transform and opacity only, plus a canvas voice shape and th
 
 **Interruption.** Each demo runs one sequence at a time; a new tap cancels the old one at its next pause. Only one voice plays at once. Audio stops when the tab is hidden. Audio never plays before a tap (Web Audio is unlocked on the tap; `navigator.audioSession` is set to playback so iPhones play it with the ring switch on silent).
 
-**Reduced motion.** No Lenis, no pin, no SplitText, no magnetic pull, no finger, no rings. The lesson becomes three stacked cards, each with its own heading and replay, playing when scrolled into view. Captions still light word by word and bubbles still appear, as fades only. The voice shape becomes a still shape that appears and disappears. Every demo still works.
+**Reduced motion.** No pin, no SplitText, no magnetic pull, no finger, no rings. The lesson becomes three stacked cards, each with its own heading and replay, playing when scrolled into view. Captions still light word by word and bubbles still appear, as fades only. The voice shape becomes a still shape that appears and disappears. Every demo still works.
 
 ## Components
 

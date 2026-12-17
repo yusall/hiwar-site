@@ -32,8 +32,6 @@
 
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;background:var(--cream);color:var(--ink);scrollbar-color:var(--line-2) var(--cream)}
-html.lenis,html.lenis body{height:auto}
-.lenis.lenis-smooth{scroll-behavior:auto!important}
 body{margin:0;font:400 1.0625rem/1.55 var(--text);overflow-x:clip}
 h1,h2,p,ul{margin:0}
 ul{list-style:none;padding:0}
@@ -279,6 +277,7 @@ html:not(.js) .scene+.scene{border-top:1px solid var(--line)}
 html:not(.js) .scene{grid-area:auto}
 html:not(.js) .beat{grid-area:auto;opacity:1;visibility:visible}
 html:not(.js) .ccap .w{opacity:1}
+html.js:not(.go) .talk,html.js:not(.go) .lead{opacity:0}
 html:not(.js) .mic,html:not(.js) .hear,html:not(.js) .callb,html:not(.js) .replay,html:not(.js) .rail,html:not(.js) .vshape{display:none}
 
 /* Motion reduced: JS sets .stacked, puts each heading inside its scene, and nothing pins */
@@ -328,3 +327,4 @@ html:not(.js) .mic,html:not(.js) .hear,html:not(.js) .callb,html:not(.js) .repla
   .lesson.stacked .scene>.bline{grid-column:1;grid-row:2;align-self:start}
   .lesson.stacked .scene.words>h2{margin:0}
 }
+@media (max-width:22.5rem){.hear{padding:.5rem .75rem}.hear>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.big{font-size:2.75rem}}

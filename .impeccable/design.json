@@ -368,7 +368,7 @@
       "kind": "custom",
       "refersTo": "point-row",
       "description": "An open list row divided by a hairline: title, then a plain description. Not a card.",
-      "html": "<ul class=\"ds-points\"><li><h3>Conversation lessons</h3><p>Every lesson is a short talk you listen to, then join.</p></li><li><h3>Free to start</h3><p>You can begin without paying.</p></li></ul>",
+      "html": "<ul class=\"ds-points\"><li><h3>Conversation lessons</h3><p>Every lesson is a short talk you listen to, then join.</p></li><li><h3>Coming soon to iPhone</h3><p>Hiwār is being finished for the iPhone.</p></li></ul>",
       "css": ".ds-points{list-style:none;margin:0;padding:0;background:#FFFBF3;color:#12141C} .ds-points li{padding:1.375rem 0 1.5rem;border-top:1px solid #E7DFCF} .ds-points li:last-child{border-bottom:1px solid #E7DFCF} .ds-points h3{margin:0;font:600 1.3125rem/1.25 \"Host Grotesk\",system-ui,sans-serif;letter-spacing:-.015em} .ds-points p{margin:.375rem 0 0;font:400 1.0625rem/1.55 \"Host Grotesk\",system-ui,sans-serif;color:#4B5064;max-width:34rem}"
     }
   ],

@@ -23,6 +23,6 @@ FORM: Brief-pinned lesson stage. seed: none (pinned). World pinned by the owner 
 
 HONESTY: Show only what the app does. Zayd, Ustādh Adam's assistant, takes the live call between lessons (owner, 17 Dec 2026); his call greeting is a recorded clip (ElevenLabs, owner's account); every demo line now has real audio (Adam, Sara, Zayd), played only after a tap. The demos are previews: the microphone is never switched on, and the page says so.
 
-V4 (owner, 17 Dec 2026): "I don't want loads of words and descriptions I just want some cool cool demos"; each demo plays like the app for a few seconds, then rests with a replay. GSAP, ScrollTrigger, SplitText and Lenis are vendored in vendor/ (licences in LICENCES.md). Motion and structure are in DESIGN.md.
+V4 (owner, 17 Dec 2026): "I don't want loads of words and descriptions I just want some cool cool demos"; each demo plays like the app for a few seconds, then rests with a replay. GSAP, ScrollTrigger and SplitText are vendored in vendor/ (licences in LICENCES.md). Motion and structure are in DESIGN.md.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
